@@ -25,6 +25,8 @@ class MockAPI:
     def __init__(self):
         self.writes = []
         self.current = 1
+        self.ai_configured = True
+        self.ai_mode = 'success'
         self.categories = [{'id':i,'name':name,'slug':slug} for i,name,slug in [(1,'Товары','products'),(2,'Транспорт','vehicles'),(3,'Недвижимость','properties')]]
         self.subcategories = [{'id':1,'category_id':1,'name':'Электроника'},{'id':2,'category_id':2,'name':'Автомобили'},{'id':3,'category_id':3,'name':'Квартиры'},{'id':4,'category_id':1,'name':'Аксессуары'}]
         self.users = {i:{'id':i,'username':name,'email':name+'@example.com','role':'admin' if i==1 else 'user','is_active':True,'created_at':'2026-11-01T08:00:00Z','avatar_url':None} for i,name in [(1,'mira'),(2,'daler'),(3,'anisa')]}
@@ -65,6 +67,10 @@ class MockAPI:
         parts=path.strip('/').split('/')
         limit=int(query.get('limit',20));offset=int(query.get('offset',0))
         user=self.users[self.current]
+        if path=='/assistant/status': return 200,{'configured':self.ai_configured}
+        if path=='/assistant/chat':
+            if self.ai_mode=='limit': return 429,{'detail':'assistant_rate_limit'}
+            return 200,{'answer':'Here is a matching listing. <img src=x onerror="window.aiInjected=true">','listings':[copy.deepcopy(self.listings[2])]}
         if path=='/auth/login': return 200,{'access_token':'mock-token','token_type':'bearer'}
         if path=='/auth/register': return 201,{**user,'username':body['username'],'role':'user'}
         if path in ('/auth/me','/users/me'):
@@ -268,6 +274,46 @@ with sync_playwright() as p:
     page.wait_for_function("!document.querySelector('#category-dialog').open")
     assert any(item['name']=='New subcategory' for item in api.subcategories)
     assert page.evaluate('[...window.translationMissing]')==[],page.evaluate('[...window.translationMissing]')
+    # Assistant: translations, mobile layout, setup/error states, safe text, and account changes.
+    for language in ('en','ru','tg'):
+        page.locator('#language-select').select_option(language);ready(page)
+        for width in (390,768,1440):
+            page.set_viewport_size({'width':width,'height':900})
+            page.locator('#assistant-launcher').click()
+            page.locator('#assistant-input').wait_for(state='visible')
+            page.wait_for_function("!document.querySelector('#assistant-input').disabled")
+            assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+            assert page.locator('#assistant-title').inner_text()==page.evaluate("window.translate('aiTitle')")
+            if args.screenshots and width in (390,1440):
+                page.screenshot(path=str(screens/f'assistant-{language}-{width}.png'),full_page=True)
+            page.keyboard.press('Escape')
+            assert not page.locator('#assistant-panel').is_visible()
+    page.set_viewport_size({'width':1440,'height':1000})
+    api.ai_configured=False
+    page.locator('#assistant-launcher').click()
+    page.wait_for_function("document.querySelector('.ai-status').textContent===window.translate('aiSetup')")
+    assert page.locator('#assistant-input').is_disabled()
+    page.keyboard.press('Escape');api.ai_configured=True
+    page.locator('#assistant-launcher').click()
+    page.wait_for_function("!document.querySelector('#assistant-input').disabled")
+    page.locator('#assistant-input').fill('Find headphones in Dushanbe')
+    page.locator('#assistant-form button').click()
+    page.locator('.ai-message-assistant').wait_for()
+    assert '<img' in page.locator('.ai-message-assistant p').inner_text()
+    assert not page.evaluate('Boolean(window.aiInjected)')
+    assert page.locator('.ai-listing').get_attribute('href')=='#/listing/2'
+    api.ai_mode='limit'
+    page.locator('#assistant-input').fill('Try again')
+    page.locator('#assistant-form button').click()
+    page.wait_for_function("document.querySelector('.ai-status-error')?.textContent===window.translate('aiLimit')")
+    assert page.locator('#assistant-input').input_value()=='Try again'
+    api.ai_mode='success'
+    page.locator('.ai-clear').click()
+    assert page.locator('.ai-message').count()==0
+    page.locator('[data-action="logout"]').click();ready(page)
+    assert page.locator('#assistant-panel a[href="#/login"]').is_visible()
+    assert page.locator('.ai-message').count()==0
+    assert page.evaluate('[...window.translationMissing]')==[],page.evaluate('[...window.translationMissing]')
     assert not errors,errors
     context.close()
     guest=browser.new_context(viewport={'width':390,'height':850})
@@ -282,4 +328,4 @@ with sync_playwright() as p:
     guest_page.locator('#auth-form button').click()
     guest_page.wait_for_url(re.compile(r'.*#/dashboard$'));ready(guest_page)
     guest.close();browser.close()
-print(f'PASS: {count} translated/themed screen renders, mobile widths, forms, uploads, exchanges, moderation, categories, and login. All API data mocked.')
+print(f'PASS: {count} translated/themed screen renders, mobile widths, forms, uploads, exchanges, moderation, categories, login, and assistant chat. All API data mocked.')

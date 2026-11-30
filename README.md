@@ -12,6 +12,7 @@ TradeLoop is a learning project for exchanging goods, vehicles, and properties. 
 - Notifications and profile/avatar settings.
 - Admin tools for user blocking, listing moderation, categories, subcategories, and statistics.
 - Responsive interface, animated light/dark themes, and English, Russian, and Tajik translations.
+- Groq AI assistant for finding listings, comparing estimated values, and explaining exchanges.
 
 ## Stack
 
@@ -90,6 +91,25 @@ Sign in again, open Administration, and create these categories:
 Categories must exist before users can publish listings. To try a complete exchange, register two separate accounts and publish a listing under each.
 
 ## Permissions
+
+### AI assistant (optional)
+
+Add these settings to the local `.env` file:
+
+```dotenv
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=qwen/qwen3.8-27b
+```
+
+Create a key in the [Groq console](https://console.groq.com/keys), paste it only into `.env`, and restart Uvicorn. Sign in and use the assistant button at the bottom of the site. The rest of the application works without a Groq key.
+
+The backend calls [Groq's chat API](https://console.groq.com/docs/openai) and uses [local tool calling](https://console.groq.com/docs/tool-use/local-tool-calling). No separate MCP server is required. The assistant can search available public listings, read the current user's own listings, compare values, and retrieve SmartSwap matches for their available items. It has no SQL execution or write tools, even for admins.
+
+Chat messages and relevant listing information are sent to Groq. The server does not attach account passwords, account emails, database credentials, or JWTs to model prompts; avoid putting secrets in your own messages. Conversation history is kept in browser memory and cleared when the account changes. Answers can be inaccurate and are not independent valuations.
+
+The server allows one active chat request and eight requests per minute per user per process. Multi-worker deployments would need shared rate-limit storage for an installation-wide limit. A missing or invalid key, provider rate limit, or timeout produces an error state in the chat rather than breaking the website. Tests mock Groq responses and do not require a real key or consume API credits.
+
+### Account permissions
 
 Guests can browse listings and public profiles. Signed-in users can manage their own listings, profile, favorites, notifications, and exchanges. Only admins can manage categories, block users, moderate listings, and access site statistics.
 

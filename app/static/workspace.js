@@ -110,6 +110,7 @@ function themeControls() {
 }
 
 function shell() {
+  window.tradeLoopAssistant?.sync(S.user?.id || null);
   $('#announcement').textContent = t('announcement');
   const current = route().parts[0] || 'home';
   $('#site-header').innerHTML = `<a class="logo" href="#/" aria-label="TradeLoop"><span class="logo-mark">${icon('loop')}</span>trade<span>loop</span></a><nav class="nav" aria-label="${t('catalog')}"><a href="#/catalog" class="${current==='catalog'?'active':''}">${t('catalog')}</a><a href="#/how">${t('how')}</a><a href="#/dashboard">${t('dashboard')}</a></nav><div class="header-actions"><label class="language-control"><span class="sr-only">${t('language')}</span><select id="language-select" aria-label="${t('language')}"><option value="en">ENG</option><option value="ru">RUS</option><option value="tg">TJK</option></select></label><button class="icon-button" data-action="theme"></button><a class="icon-button header-notifications" href="#/notifications" aria-label="${t('notifications')}">${icon('bell')}${S.unread ? `<span class="notification-count">${S.unread>9?'9+':S.unread}</span>`:''}</a><a class="header-account" href="#/${S.user?'dashboard':'login'}">${S.user ? avatar(S.user,'small') : t('login')}</a>${link('create',`${icon('plus')}<span>${t('create')}</span>`,'button button-dark header-create')}</div>`;

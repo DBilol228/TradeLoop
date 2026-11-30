@@ -15,6 +15,7 @@ from app.routers.vehicles import router as vehicles_router
 from app.routers.properties import router as properties_router
 from fastapi.staticfiles import StaticFiles
 from app.services.uploads import MEDIA_DIR
+from app.routers.assistant import router as assistant_router
 
 app = FastAPI(title="TradeLoop")
 
@@ -30,6 +31,7 @@ app.include_router(admin_router)
 app.include_router(products_router)
 app.include_router(vehicles_router)
 app.include_router(properties_router)
+app.include_router(assistant_router)
 
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/media", StaticFiles(directory=MEDIA_DIR), name="media")
