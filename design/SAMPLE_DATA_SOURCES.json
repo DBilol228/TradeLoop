@@ -1,0 +1,402 @@
+[
+  {
+    "listing_id": 16,
+    "owner": "trader1",
+    "subcategory": "Электроника",
+    "title": "Пример: Apple iPhone 13 Pro, 256 ГБ, Sierra Blue",
+    "source": "https://poshmark.com/listing/Apple-iPhone-13-Pro-256-GB-in-Sierra-Blue-6ac53df2adedd15d5b3652b0",
+    "images": [
+      {
+        "local_url": "/media/listings/af58ee20dafe41e582ab35870e70efc9.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/10/06/6ac53df2adedd15d5b3652b0/l_6ac53dfaf00c555f5415e3e0.jpg",
+        "sha256": "991099c844222f54b85291d544f88d068708df804c1ef1608bc55b930627efc2"
+      },
+      {
+        "local_url": "/media/listings/dcf7bedfee2c4f6b9f45d15e1ecb4311.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/10/06/6ac53df2adedd15d5b3652b0/l_6ac53dfb28951fbe5827354c.jpg",
+        "sha256": "805b9c01c7e2e4134f113c25ec0b5dcaa731dc4dc6dda8105fd9b5701fea5a64"
+      },
+      {
+        "local_url": "/media/listings/e456e03a2d0b48f68d68c91d485c5b1b.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/10/06/6ac53df2adedd15d5b3652b0/l_6ac53dfcc6a0b39b39e85c22.jpg",
+        "sha256": "843a93fcbb8ee3f06922589b21db3de780251124964b8bd11d108cd332a007e1"
+      }
+    ],
+    "city": "Душанбе"
+  },
+  {
+    "listing_id": 17,
+    "owner": "trader2",
+    "subcategory": "Электроника",
+    "title": "Пример: Apple MacBook Pro 13, 2018, Space Gray",
+    "source": "https://poshmark.com/listing/2018-Apple-MacBook-Pro-13-Space-Gray-Aluminum-Laptop-6aea8e9f9c93e0ddabef109a",
+    "images": [
+      {
+        "local_url": "/media/listings/51270c297d584709875d03b6a7548742.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/11/03/6aea8e9f9c93e0ddabef109a/l_6aea8ea913a6474e81bfa68f.jpg",
+        "sha256": "467c34455a2856df27de3f56e8c47fa8874e718e08e6014ad15a34b6b311f9e2"
+      },
+      {
+        "local_url": "/media/listings/828dae712c964a478f4f0217ab89ad7b.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/11/03/6aea8e9f9c93e0ddabef109a/l_6aea8eab5551aa7fb85fd12a.jpg",
+        "sha256": "d64d5c0fcd0cbd5fc1e8f370251a18e7c16779edce59699bcc8a05fbd709a3ac"
+      },
+      {
+        "local_url": "/media/listings/ac9389ed399946c9b7ba4a58a257a476.webp",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/11/03/6aea8e9f9c93e0ddabef109a/l_wp_6aea8eaa17a3c49c615ef31a.webp",
+        "sha256": "8c90d279946a882f7ab0142bbd86bd076b59006fdbde98a391682dd3274febec"
+      }
+    ],
+    "city": "Худжанд"
+  },
+  {
+    "listing_id": 18,
+    "owner": "trader3",
+    "subcategory": "Одежда",
+    "title": "Пример: Мужская рубашка в сине-белую клетку, L",
+    "source": "https://poshmark.com/listing/Mens-Plaid-Button-Down-Shirt-in-Blue-White-L-6af78ab632f934d907fa51b4",
+    "images": [
+      {
+        "local_url": "/media/listings/7bf74eb467364ad9a8b86727017a3004.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/11/13/6af78ab632f934d907fa51b4/l_6af78b2ade4883288c718087.jpg",
+        "sha256": "cbaf8775c1944e5afb563cb55956e2519c5db2dd8ba6bd36715467ded717afbf"
+      },
+      {
+        "local_url": "/media/listings/baa4cc0d4f874e6fa90965bd06ec309a.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/11/13/6af78ab632f934d907fa51b4/l_6af78b57221dcbbcae22fb42.jpg",
+        "sha256": "bec4cdd7351d1376f50b4919032c946f071136d960e8b34d079042b215200a56"
+      },
+      {
+        "local_url": "/media/listings/57dcedc4b3214eae8b0c1f8d6e76a92a.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/11/13/6af78ab632f934d907fa51b4/l_6af78b31946da2880f2ca7f6.jpg",
+        "sha256": "ae5522bc3a9dafd5a5c6d1e9fb91c266d1125ed33f54040e013fd7a11b345d65"
+      }
+    ],
+    "city": "Бохтар"
+  },
+  {
+    "listing_id": 19,
+    "owner": "trader4",
+    "subcategory": "Мебель",
+    "title": "Пример: Деревянная кровать IKEA",
+    "source": "https://www.aptdeco.com/product/ikea-queen-wooden-bed-frame-2",
+    "images": [
+      {
+        "local_url": "/media/listings/beee24e072e7457c9dfa69d73cc43879.jpg",
+        "source_url": "https://d6qwfb5pdou4u.cloudfront.net/product-images/6870001-6880000/6874571/928a413d6a0aa38a3da94c7069a098e2ed84f3f0428f6bb19e19262521bf4fb6/1500-1500-frame-0.jpg",
+        "sha256": "89495bba56b0bbc38b9e09c5bd4d88636ad00955961c98ddd04846503d232a8d"
+      },
+      {
+        "local_url": "/media/listings/cdfbd1545d6e4937a6c01c5c535af96d.jpg",
+        "source_url": "https://d6qwfb5pdou4u.cloudfront.net/product-images/6870001-6880000/6874571/f38141cb047d85b04a9bd1a59ae7d815c810e922674e1462013c4b67cdc416a0/1500-1500-frame-0.jpg",
+        "sha256": "650503feeb7d17cd835eacb84370e3498ebebf9347c2ac2c0558cb84c0e5f17b"
+      },
+      {
+        "local_url": "/media/listings/726580edd7d840079ebf60b7f1dc3fbb.jpg",
+        "source_url": "https://d6qwfb5pdou4u.cloudfront.net/product-images/6870001-6880000/6874571/8d3d045ada150d456fb793075d9b833a6b2048a30f3fb94a3ae1ce3ab539cd96/1500-1500-frame-0.jpg",
+        "sha256": "8fa8d294ce56c237035a996cae04beae595fb608f879a3ad193f0de9d2053116"
+      }
+    ],
+    "city": "Куляб"
+  },
+  {
+    "listing_id": 20,
+    "owner": "trader1",
+    "subcategory": "Мебель",
+    "title": "Пример: Диван из бархата, оливковый",
+    "source": "https://www.aptdeco.com/product/mid-century-modern-chartreuse-velvet-sofa",
+    "images": [
+      {
+        "local_url": "/media/listings/37b5cfa5dd354c90a86033d4c36a8f8d.jpg",
+        "source_url": "https://d6qwfb5pdou4u.cloudfront.net/product-images/6750001-6760000/6754322/6e5f8ed500396a68d0729d6d3e1f311e37d58b2d9d1f53770f83a88837214d8b/1500-1500-frame-0.jpg",
+        "sha256": "b571e2a301e2ed486924e348e2364451bbc9290ff63ff5c5ab03950e69f2f061"
+      },
+      {
+        "local_url": "/media/listings/0c69be218f744851bad00601fa77516c.jpg",
+        "source_url": "https://d6qwfb5pdou4u.cloudfront.net/product-images/6750001-6760000/6754322/863c6bc1132e5101dec60a06bac2af2d2c1d958abf4f183d92c476a73b73b3f0/1500-1500-frame-0.jpg",
+        "sha256": "72a36e4f600e8d3aba8aadc9a55ec5b1c0c9b4f6f23fa0fbc019d1689528cd73"
+      },
+      {
+        "local_url": "/media/listings/8e48d42ef3504870ab7442cbe7bc7799.jpg",
+        "source_url": "https://d6qwfb5pdou4u.cloudfront.net/product-images/6750001-6760000/6754322/a370d131b760d3540c34151afa16306f3a35ed837709ae717af344384e564838/1500-1500-frame-0.jpg",
+        "sha256": "7dce7b3cf513fbb2c9bbcba40ff1ffccefe7e61815f38d21e83ad1306a087381"
+      }
+    ],
+    "city": "Истаравшан"
+  },
+  {
+    "listing_id": 21,
+    "owner": "trader2",
+    "subcategory": "Спорт",
+    "title": "Пример: Бейсбольная перчатка Rawlings",
+    "source": "https://poshmark.com/listing/Rawlings-Baseball-Glove-Adult-size-6ad7f5cd731a0958b0e7a904",
+    "images": [
+      {
+        "local_url": "/media/listings/66ba60719b62495d8a1c38bad877d6fd.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/10/20/6ad7f5cd731a0958b0e7a904/l_6ad7f5ce24cc87c1941b59ff.jpeg",
+        "sha256": "501573c33d20c27653fdefad8daa9b6c2f8b016b52d7981565127e0cd7c254b0"
+      },
+      {
+        "local_url": "/media/listings/d3615b230eb64c25aa586cdcc21fec71.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/10/20/6ad7f5cd731a0958b0e7a904/l_6ad7f5ce24cc8762e41b59fe.jpeg",
+        "sha256": "a8d9f475e081ddb18bf8b3e3fd9cdd902aca550e59e34d9afcfc5d2ac6c3967f"
+      },
+      {
+        "local_url": "/media/listings/38a91655ee96470cb697331896161b42.jpg",
+        "source_url": "https://di2ponv0v5otw.cloudfront.net/posts/2026/10/20/6ad7f5cd731a0958b0e7a904/l_6ad7f5ce5551aa5dd60f479c.jpeg",
+        "sha256": "3d285bd5bd1460182dda099d49738a93005c5fc21560b6e96b3022992d56b7dd"
+      }
+    ],
+    "city": "Пенджикент"
+  },
+  {
+    "listing_id": 22,
+    "owner": "trader3",
+    "subcategory": "Автомобили",
+    "title": "Пример: Chrysler 300B, 1956",
+    "source": "https://bringatrailer.com/listing/1956-chrysler-300b-14/",
+    "images": [
+      {
+        "local_url": "/media/listings/bcdd3c001e244010b50c913ee623f4e7.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/06/IMG_3841-scaled-28730-1-copy-2026-07-01-t80-74417.jpeg",
+        "sha256": "a65825e37d5df8dac15b78af7643f17604af7cbdb52194e7cf59c35e6db097ab"
+      },
+      {
+        "local_url": "/media/listings/1db205865da842aa9e88be8997517ad0.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/06/IMG_3845-scaled-28742-1-copy-2026-07-01-f2e-74441.jpeg",
+        "sha256": "3751fd47d7a751e22272d837dcdc161d50ebcc338e1ac014e94332858eec70ec"
+      },
+      {
+        "local_url": "/media/listings/d2eed517c3d747718d94480581c271e2.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/06/IMG_3647-scaled-28496.jpeg",
+        "sha256": "691bd39f2306103749ff27cf3b238dc112ed6ea3f7469d37f4e913c263b97311"
+      }
+    ],
+    "city": "Турсунзаде"
+  },
+  {
+    "listing_id": 23,
+    "owner": "trader4",
+    "subcategory": "Автомобили",
+    "title": "Пример: Dodge Charger SRT Hellcat, 2015",
+    "source": "https://bringatrailer.com/listing/2015-dodge-charger-8/",
+    "images": [
+      {
+        "local_url": "/media/listings/63a9bc9236eb419c8c482af04245a06c.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/08/2015_dodge_charger-all-road-cars_20260827_190409-25627-scaled-1-copy-2026-08-28-vco-50717.jpg",
+        "sha256": "2b8cf6192b5d2d3e4fca09b1747f2bf2212d636f92bac31a1a13c11d48f89e9d"
+      },
+      {
+        "local_url": "/media/listings/bde292cbfe4147be9e2c578bd8921909.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/08/20260817_143129-scaled-copy-2026-08-28-swz-50757.jpg",
+        "sha256": "adf380a89b7479bdea748278a37d0a513160865c157625319d6ba89d419d60d6"
+      },
+      {
+        "local_url": "/media/listings/7268ae666ebe47b8aed221b284ac2bab.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/08/20260810_124541-scaled-copy-2026-08-28-91w-50847.jpg",
+        "sha256": "da6e78d6e0f8dc6932d286fc41a48e8c813b621f764d4d893336d85b80cfe1b2"
+      }
+    ],
+    "city": "Исфара"
+  },
+  {
+    "listing_id": 24,
+    "owner": "trader1",
+    "subcategory": "Автомобили",
+    "title": "Пример: Toyota RAV4, 2000",
+    "source": "https://bringatrailer.com/listing/2000-toyota-rav4-9/",
+    "images": [
+      {
+        "local_url": "/media/listings/a1b363bf4ce746beb810f15da2b00095.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/11/20260810_172503-scaled-copy-2026-11-13-sv0-1385c129f699681b79a80a542584ed37.jpg",
+        "sha256": "f05a2d6b73a977178757e4d59bb0a9f9263437ba35208c67d6ed03121de84a04"
+      },
+      {
+        "local_url": "/media/listings/b392e2b78e92474cbcd21b7af40554ae.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/11/20260722_200936-scaled-copy-2026-11-13-cjv-6649497d7e01272a08b271971b56a533.jpg",
+        "sha256": "413ec1058c50944cb441285eb5aec0be951a7db0da68566fe8893f18b4a9f51f"
+      },
+      {
+        "local_url": "/media/listings/69be7c44beb0422eacff7e6f37b2382f.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/11/20260810_1727170-scaled-copy-2026-11-13-cee-322aab66f7b475a16a9f7c1e9ba6b789.jpg",
+        "sha256": "90ad6f3c22a3a5c836a948c86a6ae7874edda2ff0ab9b4b1720424d251da5ea9"
+      }
+    ],
+    "city": "Канибадам"
+  },
+  {
+    "listing_id": 25,
+    "owner": "trader2",
+    "subcategory": "Мотоциклы",
+    "title": "Пример: Honda CB750, 1973",
+    "source": "https://bringatrailer.com/listing/1973-honda-cb750-51/",
+    "images": [
+      {
+        "local_url": "/media/listings/cc33409d4fab4a2295da8ba46a39058c.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/08/IMG_0139-scaled-copy-2026-08-31-pg2-89204.jpeg",
+        "sha256": "5bcb6c2835bfedf466218d57abeb6108bd142299a7f40decb7bc61b0469aafc1"
+      },
+      {
+        "local_url": "/media/listings/0a631c14740d4c9693a9197e337fe594.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/08/IMG_0141-scaled-copy-2026-08-31-l12-89226.jpeg",
+        "sha256": "ff4b2474bcde30300d04c9870ad8276b87210d1e45bd97ce5408db6475883b8d"
+      },
+      {
+        "local_url": "/media/listings/ec80733b82994e919fea3f25297ce275.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/08/IMG_0025-scaled-copy-2026-08-27-b4g-46551.jpeg",
+        "sha256": "706de985aae56a5d4270fc88958b741263ab9d832597d69ed140a0f5735ece9f"
+      }
+    ],
+    "city": "Хорог"
+  },
+  {
+    "listing_id": 26,
+    "owner": "trader3",
+    "subcategory": "Мотоциклы",
+    "title": "Пример: Vespa GTV 300ie, 2016",
+    "source": "https://bringatrailer.com/listing/2016-vespa-gtv-300ie-2/",
+    "images": [
+      {
+        "local_url": "/media/listings/052cfb9d5e1e47aeafc56e8814a0c5a3.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/09/IMG_4464-scaled-copy-2026-10-30-cr7-copy-2026-10-30-zlr-379f7126d8b745e8972a08a47fafe925.jpg",
+        "sha256": "d2c93a54c286cf0cccd7902871bf171b986f4635583c419383bbd8649dc7ac0f"
+      },
+      {
+        "local_url": "/media/listings/339099fcda6a4c3cbe8050c42742e41e.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/09/IMG_4461-scaled-copy-2026-10-30-af0-957f7f49078c46f3c6af67e0335593d1.jpg",
+        "sha256": "07e5b217fae35c801bbf54c8f958032f7ce8bf79e227f8451ba1c76c875d51b8"
+      },
+      {
+        "local_url": "/media/listings/0244a27d2bb1495ab2321f993efccf12.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/09/IMG_4475-scaled-copy-2026-10-30-hlu-96835a50a96e6d4f7c83d2bf81fd97e2.jpg",
+        "sha256": "9343bc15a56d5775bf317b32890596c25cfcefdde7b465537a9166facf6c8ef1"
+      }
+    ],
+    "city": "Гиссар"
+  },
+  {
+    "listing_id": 27,
+    "owner": "trader4",
+    "subcategory": "Велосипеды",
+    "title": "Пример: Велосипед Schwinn Sidewinder, 1982",
+    "source": "https://bringatrailer.com/listing/1982-schwinn-sidewinder/",
+    "images": [
+      {
+        "local_url": "/media/listings/b5742ded35b4402981ad0fb8965c9baf.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/09/1982_schwinn_sidewinder_img_2912-scaled-82788-92956.jpeg",
+        "sha256": "7ae79d1278aeac301cc2d876ab38ad20d96b9a2a2c28e8515af74b53de547d50"
+      },
+      {
+        "local_url": "/media/listings/cf9eee7c0a774fe28d4891dd241c05d9.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/09/1982_schwinn_sidewinder_img_2914-scaled-82774-93807.jpeg",
+        "sha256": "db3edd77f4f060f3d1782282cd9f3b3ff89495bf10653e292c3ed575c6e5990d"
+      },
+      {
+        "local_url": "/media/listings/b2b8e969899945b3931cb68d70119076.jpg",
+        "source_url": "https://bringatrailer.com/wp-content/uploads/2026/09/1982_schwinn_sidewinder_img_2937-scaled-82907-93747.jpeg",
+        "sha256": "bfafa01ad0dfcb7eef3f007966b2d53e3ad314f0427dbbb107b4e9bacb98c74b"
+      }
+    ],
+    "city": "Вахдат"
+  },
+  {
+    "listing_id": 28,
+    "owner": "trader1",
+    "subcategory": "Квартиры",
+    "title": "Пример: Квартира с террасой, 130 м²",
+    "source": "https://www.toctoc.com/propiedades/arriendocorredorasr/departamento/vitacura/departamento-en-arriendo-de-4-dorm-en-vitacura/4af2cdd0df47bb8d1dd136d618ca3490c0002df8",
+    "images": [
+      {
+        "local_url": "/media/listings/cc74a82650d04699a98d559c3407027c.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2025/12/09/4af2cdd0df47bb8d1dd136d618ca3490c0002df8/4124de2f9c124a6294fc9ba5c5c47ec97d09d507.jpg",
+        "sha256": "d5e6eae759637babcf56e5f7655d45d9aaf565127580aa9f81241f38ed69e372"
+      },
+      {
+        "local_url": "/media/listings/a573f95f994d4c0195427c06398d6da7.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2025/12/09/4af2cdd0df47bb8d1dd136d618ca3490c0002df8/64d78eb655cc3a7a4d9c08431b42da0969ed611b.jpg",
+        "sha256": "e49a1fa561bab97cb8ca2e520bebf01f324071e640991e3a664fb3ad3d7bfe46"
+      },
+      {
+        "local_url": "/media/listings/7ea353abd861463b849a8fffa53444d4.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2025/12/09/4af2cdd0df47bb8d1dd136d618ca3490c0002df8/39338201f46ed7b6cf139aae5c78bc9da3d3cc22.jpg",
+        "sha256": "22f6a30e59f399a20655534de827da8452958044576f75997d587abccc598306"
+      }
+    ],
+    "city": "Душанбе"
+  },
+  {
+    "listing_id": 29,
+    "owner": "trader2",
+    "subcategory": "Квартиры",
+    "title": "Пример: Квартира, 48 м²",
+    "source": "https://www.toctoc.com/propiedades/compraparticularsr/departamento/el-bosque/departamento-general-korner-081/3923600",
+    "images": [
+      {
+        "local_url": "/media/listings/199557dc6d974c3eb23a5929840b0713.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250820/3923600/2025082039482326750.jpg",
+        "sha256": "26f593ad0cca337f934a3ff09e7d0273833b5fb8f84b6bee20e6c7583f35211d"
+      },
+      {
+        "local_url": "/media/listings/938d37ef009340b0a333f9b3d42f1519.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250820/3923600/2025082039555305359.jpg",
+        "sha256": "4b9fe67889476fa1d4140ee07943728087c1dc75f621f60ab8a58d6afbe00f5d"
+      },
+      {
+        "local_url": "/media/listings/9c4ded01b7a04e69a27c2e7a608ce341.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250820/3923600/2025082039555416243.jpg",
+        "sha256": "5c38fd710657f0370c2b4ef376560bd4fe2e597f549040f19d1154e1f69939ea"
+      }
+    ],
+    "city": "Худжанд"
+  },
+  {
+    "listing_id": 30,
+    "owner": "trader3",
+    "subcategory": "Дома",
+    "title": "Пример: Дом, 288 м²",
+    "source": "https://www.toctoc.com/propiedades/compraparticularsr/casa/quinta-normal/casas-andres-de-ustariz-4577/3229310",
+    "images": [
+      {
+        "local_url": "/media/listings/e6712ed8214b4840bae25e7d8124cfdd.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20240508/3229310/2024050828555111384.jpg",
+        "sha256": "d9c9b5435a3b89cd771ba8ab41f45e6bffa0263c7c5c6419489c6de472803b65"
+      },
+      {
+        "local_url": "/media/listings/58dcf31dffb04b93b7217340ebbe4489.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20240508/3229310/2024050829035188868.jpg",
+        "sha256": "728fb4161319c23f9d4e192a634b3e885a47b63bb3d55ffa2d0ebed2cb528fa1"
+      },
+      {
+        "local_url": "/media/listings/868b31a8055b4793bf55ee4f45770012.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20240508/3229310/2024050829150152904.jpg",
+        "sha256": "042c8c9133135f53fe50d8ec395422a211628d82b6799afbb422db6d513f5cba"
+      }
+    ],
+    "city": "Куляб"
+  },
+  {
+    "listing_id": 31,
+    "owner": "trader4",
+    "subcategory": "Земельные участки",
+    "title": "Пример: Земельный участок, 1,5 га",
+    "source": "https://www.toctoc.com/propiedades/compraparticularsr/parcela/san-fabian/parcela-sector-el-maitenal-0/3776043",
+    "images": [
+      {
+        "local_url": "/media/listings/a0699b1659f54c2ab9fe846681c1ae02.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250329/3776043/2025032903571302431.jpg",
+        "sha256": "1a6ed51fc04dbe025e90f82b80c394304022cda56625399ae7150c9d9d11828f"
+      },
+      {
+        "local_url": "/media/listings/0b4073071b8b4836be631309ecf2e497.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250329/3776043/2025032904000206350.jpg",
+        "sha256": "ea3eefbeca208b3d823647eced0e526a3592ecf67186b5bca051b733f3b58755"
+      },
+      {
+        "local_url": "/media/listings/82614ded8d934fdf8f5e167c740892c4.jpg",
+        "source_url": "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250329/3776043/2025032904379416680.jpg",
+        "sha256": "4fa4ccf4c0750075ab46c29dafe00128892ec3047346d95330e06445ac32e9ba"
+      }
+    ],
+    "city": "Бохтар"
+  }
+]
