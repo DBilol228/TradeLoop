@@ -3,7 +3,7 @@
     "listing_id": 16,
     "owner": "trader1",
     "subcategory": "Электроника",
-    "title": "Пример: Apple iPhone 13 Pro, 256 ГБ, Sierra Blue",
+    "title": "Apple iPhone 13 Pro, 256 ГБ, Sierra Blue",
     "source": "https://poshmark.com/listing/Apple-iPhone-13-Pro-256-GB-in-Sierra-Blue-6ac53df2adedd15d5b3652b0",
     "images": [
       {
@@ -22,13 +22,16 @@
         "sha256": "843a93fcbb8ee3f06922589b21db3de780251124964b8bd11d108cd332a007e1"
       }
     ],
-    "city": "Душанбе"
+    "city": "Душанбе",
+    "estimated_value_usd": "275",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "source secondhand asking price"
   },
   {
     "listing_id": 17,
     "owner": "trader2",
     "subcategory": "Электроника",
-    "title": "Пример: Apple MacBook Pro 13, 2018, Space Gray",
+    "title": "Apple MacBook Pro 13, 2018, Space Gray",
     "source": "https://poshmark.com/listing/2018-Apple-MacBook-Pro-13-Space-Gray-Aluminum-Laptop-6aea8e9f9c93e0ddabef109a",
     "images": [
       {
@@ -47,13 +50,16 @@
         "sha256": "8c90d279946a882f7ab0142bbd86bd076b59006fdbde98a391682dd3274febec"
       }
     ],
-    "city": "Худжанд"
+    "city": "Худжанд",
+    "estimated_value_usd": "250",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "source secondhand asking price"
   },
   {
     "listing_id": 18,
     "owner": "trader3",
     "subcategory": "Одежда",
-    "title": "Пример: Мужская рубашка в сине-белую клетку, L",
+    "title": "Мужская рубашка в сине-белую клетку, L",
     "source": "https://poshmark.com/listing/Mens-Plaid-Button-Down-Shirt-in-Blue-White-L-6af78ab632f934d907fa51b4",
     "images": [
       {
@@ -72,13 +78,16 @@
         "sha256": "ae5522bc3a9dafd5a5c6d1e9fb91c266d1125ed33f54040e013fd7a11b345d65"
       }
     ],
-    "city": "Бохтар"
+    "city": "Бохтар",
+    "estimated_value_usd": "28",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "source secondhand asking price"
   },
   {
     "listing_id": 19,
     "owner": "trader4",
     "subcategory": "Мебель",
-    "title": "Пример: Деревянная кровать IKEA",
+    "title": "Деревянная кровать IKEA",
     "source": "https://www.aptdeco.com/product/ikea-queen-wooden-bed-frame-2",
     "images": [
       {
@@ -97,13 +106,16 @@
         "sha256": "8fa8d294ce56c237035a996cae04beae595fb608f879a3ad193f0de9d2053116"
       }
     ],
-    "city": "Куляб"
+    "city": "Куляб",
+    "estimated_value_usd": "104",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "source secondhand asking price"
   },
   {
     "listing_id": 20,
     "owner": "trader1",
     "subcategory": "Мебель",
-    "title": "Пример: Диван из бархата, оливковый",
+    "title": "Диван из бархата, оливковый",
     "source": "https://www.aptdeco.com/product/mid-century-modern-chartreuse-velvet-sofa",
     "images": [
       {
@@ -122,13 +134,16 @@
         "sha256": "7dce7b3cf513fbb2c9bbcba40ff1ffccefe7e61815f38d21e83ad1306a087381"
       }
     ],
-    "city": "Истаравшан"
+    "city": "Истаравшан",
+    "estimated_value_usd": "700",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "source secondhand asking price"
   },
   {
     "listing_id": 21,
     "owner": "trader2",
     "subcategory": "Спорт",
-    "title": "Пример: Бейсбольная перчатка Rawlings",
+    "title": "Бейсбольная перчатка Rawlings",
     "source": "https://poshmark.com/listing/Rawlings-Baseball-Glove-Adult-size-6ad7f5cd731a0958b0e7a904",
     "images": [
       {
@@ -147,13 +162,16 @@
         "sha256": "3d285bd5bd1460182dda099d49738a93005c5fc21560b6e96b3022992d56b7dd"
       }
     ],
-    "city": "Пенджикент"
+    "city": "Пенджикент",
+    "estimated_value_usd": "20",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "source secondhand asking price"
   },
   {
     "listing_id": 22,
     "owner": "trader3",
     "subcategory": "Автомобили",
-    "title": "Пример: Chrysler 300B, 1956",
+    "title": "Chrysler 300B, 1956",
     "source": "https://bringatrailer.com/listing/1956-chrysler-300b-14/",
     "images": [
       {
@@ -172,13 +190,16 @@
         "sha256": "691bd39f2306103749ff27cf3b238dc112ed6ea3f7469d37f4e913c263b97311"
       }
     ],
-    "city": "Турсунзаде"
+    "city": "Турсунзаде",
+    "estimated_value_usd": "60000",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "historical auction result, before fees/import costs"
   },
   {
     "listing_id": 23,
     "owner": "trader4",
     "subcategory": "Автомобили",
-    "title": "Пример: Dodge Charger SRT Hellcat, 2015",
+    "title": "Dodge Charger SRT Hellcat, 2015",
     "source": "https://bringatrailer.com/listing/2015-dodge-charger-8/",
     "images": [
       {
@@ -197,13 +218,16 @@
         "sha256": "da6e78d6e0f8dc6932d286fc41a48e8c813b621f764d4d893336d85b80cfe1b2"
       }
     ],
-    "city": "Исфара"
+    "city": "Исфара",
+    "estimated_value_usd": "36250",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "historical auction result, before fees/import costs"
   },
   {
     "listing_id": 24,
     "owner": "trader1",
     "subcategory": "Автомобили",
-    "title": "Пример: Toyota RAV4, 2000",
+    "title": "Toyota RAV4, 2000",
     "source": "https://bringatrailer.com/listing/2000-toyota-rav4-9/",
     "images": [
       {
@@ -222,13 +246,16 @@
         "sha256": "90ad6f3c22a3a5c836a948c86a6ae7874edda2ff0ab9b4b1720424d251da5ea9"
       }
     ],
-    "city": "Канибадам"
+    "city": "Канибадам",
+    "estimated_value_usd": "9420",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "historical auction result, before fees/import costs"
   },
   {
     "listing_id": 25,
     "owner": "trader2",
     "subcategory": "Мотоциклы",
-    "title": "Пример: Honda CB750, 1973",
+    "title": "Honda CB750, 1973",
     "source": "https://bringatrailer.com/listing/1973-honda-cb750-51/",
     "images": [
       {
@@ -247,13 +274,16 @@
         "sha256": "706de985aae56a5d4270fc88958b741263ab9d832597d69ed140a0f5735ece9f"
       }
     ],
-    "city": "Хорог"
+    "city": "Хорог",
+    "estimated_value_usd": "4173",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "historical auction result, before fees/import costs"
   },
   {
     "listing_id": 26,
     "owner": "trader3",
     "subcategory": "Мотоциклы",
-    "title": "Пример: Vespa GTV 300ie, 2016",
+    "title": "Vespa GTV 300ie, 2016",
     "source": "https://bringatrailer.com/listing/2016-vespa-gtv-300ie-2/",
     "images": [
       {
@@ -272,13 +302,16 @@
         "sha256": "9343bc15a56d5775bf317b32890596c25cfcefdde7b465537a9166facf6c8ef1"
       }
     ],
-    "city": "Гиссар"
+    "city": "Гиссар",
+    "estimated_value_usd": "4600",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "historical auction result, before fees/import costs"
   },
   {
     "listing_id": 27,
     "owner": "trader4",
     "subcategory": "Велосипеды",
-    "title": "Пример: Велосипед Schwinn Sidewinder, 1982",
+    "title": "Велосипед Schwinn Sidewinder, 1982",
     "source": "https://bringatrailer.com/listing/1982-schwinn-sidewinder/",
     "images": [
       {
@@ -297,13 +330,16 @@
         "sha256": "bfafa01ad0dfcb7eef3f007966b2d53e3ad314f0427dbbb107b4e9bacb98c74b"
       }
     ],
-    "city": "Вахдат"
+    "city": "Вахдат",
+    "estimated_value_usd": "250",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "historical auction result, before fees/import costs"
   },
   {
     "listing_id": 28,
     "owner": "trader1",
     "subcategory": "Квартиры",
-    "title": "Пример: Квартира с террасой, 130 м²",
+    "title": "Квартира с террасой, 130 м²",
     "source": "https://www.toctoc.com/propiedades/arriendocorredorasr/departamento/vitacura/departamento-en-arriendo-de-4-dorm-en-vitacura/4af2cdd0df47bb8d1dd136d618ca3490c0002df8",
     "images": [
       {
@@ -322,13 +358,17 @@
         "sha256": "22f6a30e59f399a20655534de827da8452958044576f75997d587abccc598306"
       }
     ],
-    "city": "Душанбе"
+    "city": "Душанбе",
+    "estimated_value_usd": "145000",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "local-comparable illustrative estimate, not a verified property valuation",
+    "valuation_reference": "https://arc.tj/buy?districtId=3"
   },
   {
     "listing_id": 29,
     "owner": "trader2",
     "subcategory": "Квартиры",
-    "title": "Пример: Квартира, 48 м²",
+    "title": "Квартира, 48 м²",
     "source": "https://www.toctoc.com/propiedades/compraparticularsr/departamento/el-bosque/departamento-general-korner-081/3923600",
     "images": [
       {
@@ -347,13 +387,17 @@
         "sha256": "5c38fd710657f0370c2b4ef376560bd4fe2e597f549040f19d1154e1f69939ea"
       }
     ],
-    "city": "Худжанд"
+    "city": "Худжанд",
+    "estimated_value_usd": "42000",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "local-comparable illustrative estimate, not a verified property valuation",
+    "valuation_reference": "https://somon.tj/nedvizhimost/prodazha-kvartir/1-komnatnyie/hudzhand/"
   },
   {
     "listing_id": 30,
     "owner": "trader3",
     "subcategory": "Дома",
-    "title": "Пример: Дом, 288 м²",
+    "title": "Дом, 288 м²",
     "source": "https://www.toctoc.com/propiedades/compraparticularsr/casa/quinta-normal/casas-andres-de-ustariz-4577/3229310",
     "images": [
       {
@@ -372,13 +416,17 @@
         "sha256": "042c8c9133135f53fe50d8ec395422a211628d82b6799afbb422db6d513f5cba"
       }
     ],
-    "city": "Куляб"
+    "city": "Куляб",
+    "estimated_value_usd": "65000",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "local-comparable illustrative estimate, not a verified property valuation",
+    "valuation_reference": "https://somon.tj/nedvizhimost/prodazha-domov-havli-i-dach/kulyab/"
   },
   {
     "listing_id": 31,
     "owner": "trader4",
     "subcategory": "Земельные участки",
-    "title": "Пример: Земельный участок, 1,5 га",
+    "title": "Земельный участок, 1,5 га",
     "source": "https://www.toctoc.com/propiedades/compraparticularsr/parcela/san-fabian/parcela-sector-el-maitenal-0/3776043",
     "images": [
       {
@@ -397,6 +445,9 @@
         "sha256": "4fa4ccf4c0750075ab46c29dafe00128892ec3047346d95330e06445ac32e9ba"
       }
     ],
-    "city": "Бохтар"
+    "city": "Бохтар",
+    "estimated_value_usd": "45000",
+    "price_checked_on": "2026-11-30",
+    "price_basis": "illustrative estimate only; no verified same-size local comparable found"
   }
 ]

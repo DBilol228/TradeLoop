@@ -1,0 +1,11 @@
+.email-verification { padding: 18px; margin: 24px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--subtle); }
+.verification-heading { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.5; }
+.verification-icon { display: grid; place-items: center; color: var(--blue); }
+.verification-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.verification-address { font-size: 14px; color: var(--muted); margin: 9px 0; overflow-wrap: anywhere; }
+.email-verification .small-text { margin: 0 0 14px; line-height: 1.65; }
+.account-notice { padding: 14px 16px; border-radius: 12px; color: var(--ink); background: var(--pale); line-height: 1.7; font-size: 15px; margin: 16px 0; }
+.account-local-note { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 14px 0; overflow-wrap: anywhere; }
+.auth-forgot { display: inline-block; font-size: 14px; color: var(--blue); padding: 12px 0 0; }
+.account-action-layout .auth-panel { align-self: center; }
+.account-action-layout .auth-panel>p { line-height: 1.7; }

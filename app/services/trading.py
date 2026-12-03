@@ -1,8 +1,10 @@
 from fastapi import HTTPException
 from sqlalchemy import select
 from app.models.listing import Listing
-from app.models.trade import Trade
+from app.models.trade import Trade, TradeItem
 from app.models.user import User
+from app.models.dispute import Dispute
+from app.services.listing_access import visible_listing
 from app.services.notifications import create_notification
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -10,23 +12,24 @@ from decimal import Decimal
 def create_trade(db, data, current_user):
     listings = db.scalars(
         select(Listing).where(
-            Listing.id.in_([
-                data.offered_listing_id,
-                data.requested_listing_id
-            ])
+            Listing.id.in_(data.offered_listing_ids + data.requested_listing_ids)
         ).order_by(Listing.id).with_for_update()
         .execution_options(populate_existing=True)
     ).all()
     by_id = {listing.id: listing for listing in listings}
+    if len(by_id) != len(data.offered_listing_ids) + len(data.requested_listing_ids):
+        raise HTTPException(404, detail="Listing not found")
     offered = by_id.get(data.offered_listing_id)
     requested = by_id.get(data.requested_listing_id)
     if offered is None or requested is None:
         raise HTTPException(status_code=404, detail="Listing not found")
-    if offered.owner_id != current_user.id:
+    if any(by_id[i].owner_id != current_user.id for i in data.offered_listing_ids):
         raise HTTPException(status_code=403, detail="Offer your own listing")
     if requested.owner_id == current_user.id:
         raise HTTPException(status_code=400, detail="Cannot trade with yourself")
-    if offered.status != "available" or requested.status != "available":
+    if any(by_id[i].owner_id != requested.owner_id for i in data.requested_listing_ids):
+        raise HTTPException(400, detail="Requested listings must belong to one recipient")
+    if any(item.status != "available" for item in listings):
         raise HTTPException(status_code=409, detail="Listings must be available")
     receiver = db.get(User, requested.owner_id)
     if receiver is None or not receiver.is_active:
@@ -36,7 +39,9 @@ def create_trade(db, data, current_user):
         receiver_id=requested.owner_id,
         offered_listing_id=offered.id,
         requested_listing_id=requested.id,
-        comment=data.comment
+        comment=data.comment,
+        items=[TradeItem(listing_id=i, side=side) for side, ids in
+               (("offered", data.offered_listing_ids), ("requested", data.requested_listing_ids)) for i in ids]
     )
     db.add(trade)
     db.flush()
@@ -50,16 +55,14 @@ def create_trade(db, data, current_user):
     return trade
 
 def lock_trade_listings(db, trade):
+    ids = trade.offered_listing_ids + trade.requested_listing_ids
     listings = db.scalars(
         select(Listing).where(
-            Listing.id.in_([
-                trade.offered_listing_id,
-                trade.requested_listing_id
-            ])
+            Listing.id.in_(ids)
         ).order_by(Listing.id).with_for_update()
         .execution_options(populate_existing=True)
     ).all()
-    if len(listings) != 2:
+    if len(listings) != len(ids):
         raise HTTPException(status_code=409, detail="Trade listings unavailable")
     return listings
 
@@ -91,6 +94,11 @@ def process_trade(db, trade_id, current_user, action):
             )
         if action == "accept":
             listings = lock_trade_listings(db, trade)
+            owners = {item.id: item.owner_id for item in listings}
+            if (any(owners[i] != trade.sender_id for i in trade.offered_listing_ids)
+                    or any(owners[i] != trade.receiver_id for i in trade.requested_listing_ids)
+                    or any(not db.get(User, uid).is_active for uid in (trade.sender_id, trade.receiver_id))):
+                raise HTTPException(409, detail="Trade participants unavailable")
             if any(listing.status != "available" for listing in listings):
                 raise HTTPException(
                     status_code=409,
@@ -120,6 +128,8 @@ def process_trade(db, trade_id, current_user, action):
             trade_id=trade.id
         )
     elif action == "confirm":
+        if db.scalar(select(Dispute.id).where(Dispute.trade_id == trade.id, Dispute.status == "open")) is not None:
+            raise HTTPException(status_code=409, detail="Resolve the open dispute before confirming")
         if trade.status == "completed":
             return trade
         if trade.status != "accepted":
@@ -168,16 +178,14 @@ def process_trade(db, trade_id, current_user, action):
         raise HTTPException(status_code=400, detail="Unknown trade action")
     return trade
 
-def compare_values(db, first_listing_id, second_listing_id):
+def compare_values(db, first_listing_id, second_listing_id, viewer=None):
     if first_listing_id == second_listing_id:
         raise HTTPException(
             status_code=400,
             detail="Choose two different listings"
         )
-    first = db.get(Listing, first_listing_id)
-    second = db.get(Listing, second_listing_id)
-    if first is None or second is None:
-        raise HTTPException(status_code=404, detail="Listing not found")
+    first = visible_listing(db, first_listing_id, viewer)
+    second = visible_listing(db, second_listing_id, viewer)
     first_value = first.estimated_value
     second_value = second.estimated_value
     difference = abs(first_value - second_value)

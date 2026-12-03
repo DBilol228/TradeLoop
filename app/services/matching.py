@@ -3,6 +3,7 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 from app.models.listing import Listing
+from app.services.listing_access import public_listing_conditions
 
 def matches_preferences(preferences, listing):
     if not preferences:
@@ -43,7 +44,7 @@ def find_matches(db, listing_id, current_user, limit):
     candidates = db.scalars(
         select(Listing).where(
             Listing.owner_id != current_user.id,
-            Listing.status == "available"
+            *public_listing_conditions()
         ).options(
             selectinload(Listing.preferences),
             selectinload(Listing.images)

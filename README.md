@@ -1,5 +1,7 @@
 # TradeLoop
 
+Latest reliability fixes: [visibility, atomic editor saves and authentication limits](docs/technical/FIXES_2026-12-03.md). New features: [AI search, MultiSwap, photo drafts and AI expense tracking](docs/technical/AI_MULTISWAP_RU.md).
+
 TradeLoop is a learning project for exchanging goods, vehicles, and properties. Users publish listings, describe what they want in return, and send exchange offers.
 
 ## Features
@@ -13,6 +15,8 @@ TradeLoop is a learning project for exchanging goods, vehicles, and properties. 
 - Admin tools for user blocking, listing moderation, categories, subcategories, and statistics.
 - Responsive interface, animated light/dark themes, and English, Russian, and Tajik translations.
 - Groq AI assistant for finding listings, comparing estimated values, and explaining exchanges.
+- AI search with multilingual query expansion, editable listing drafts from photos, and admin AI usage/cost estimates.
+- MultiSwap: 1–10 listings on each side, with unequal values allowed and atomic reservation of the whole bundle.
 
 ## Stack
 
@@ -109,7 +113,25 @@ Chat messages and relevant listing information are sent to Groq. The server does
 
 The server allows one active chat request and eight requests per minute per user per process. Multi-worker deployments would need shared rate-limit storage for an installation-wide limit. A missing or invalid key, provider rate limit, or timeout produces an error state in the chat rather than breaking the website. Tests mock Groq responses and do not require a real key or consume API credits.
 
+### Password recovery and email confirmation
+
+The login page has a **Forgot password?** link. Settings show whether the saved email address is confirmed and let the user request a confirmation link. Confirmation is currently optional: existing accounts can continue using the site.
+
+By default, `EMAIL_DELIVERY=local` saves emails privately in `.local/mail/`; nothing is sent to a real inbox. Request a link, open the newest matching `.eml` file in a text editor, and copy its full link into the browser. This directory is ignored by Git and is not served by the website. `APP_BASE_URL` must match the address where you run the site (default `http://127.0.0.1:8000`).
+
+For real emails, set `EMAIL_DELIVERY=smtp`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and a provider-approved `SMTP_FROM` in `.env`. Use `SMTP_SECURITY=starttls` (usually port 587) or `ssl` (usually port 465). Use an HTTPS `APP_BASE_URL` outside localhost, and restart the server after configuration changes. SMTP credentials stay in `.env`.
+
+Confirmation links expire after 24 hours; reset links expire after 30 minutes. Each link works once, and requesting another replaces the previous link of the same type. Changing the email invalidates outstanding account links. Resetting a password invalidates previous login sessions. Requests have a cooldown and per-process limits; multiple server workers require shared rate-limit storage. Delivery failures are logged without private email content; they do not reveal whether an account exists.
+
+### Trade chat
+
+Open an exchange under **Trades** and click **Write a message** to discuss its terms. Text messages are stored in PostgreSQL, with a 2,000-character limit, earlier-message pagination, read receipts, and unread counts beside exchanges and in account navigation. Messages refresh every three seconds while the tab is visible; unread counts refresh every ten seconds. This version uses polling rather than WebSocket connections.
+
+Only the two participants can read or send messages, including after an exchange closes. Admin status does not grant access to other users' conversations. Blocked accounts cannot use chat, and sending to a blocked participant is disabled. Failed sends preserve the draft; retrying the same submission does not duplicate it. Drafts stay in browser memory and clear on account changes. Apply `python -m alembic upgrade head` when installing these changes on another database.
+
 ### Account permissions
+
+Users can publish a rating from 1 to 5 and an optional comment (up to 2,000 characters) on the exchange page after both participants confirm completion. Each participant can review the other person once per exchange. Reviews cannot be edited or deleted in this version. User profiles show received reviews, the review count, and the average rating; an account with no reviews has no rating yet. Only completed exchanges count, and reviewer emails are never included in public review responses.
 
 Guests can browse listings and public profiles. Signed-in users can manage their own listings, profile, favorites, notifications, and exchanges. Only admins can manage categories, block users, moderate listings, and access site statistics.
 
@@ -155,3 +177,12 @@ Browser checks use mocked API responses. Add `--screenshots` to save screenshots
 Existing local sample listings are demonstration data, not real exchange offers. Their cities and estimated values are illustrative. Image sources are recorded in `design/SAMPLE_DATA_SOURCES.json`. Installing this repository and running migrations does not import that local database or its sample records.
 
 Uploaded files are stored in `app/media/`, while their paths are stored in PostgreSQL. Preserve both when backing up a local installation.
+
+### Listing reports
+
+Signed-in users can report another user's listing with a 10�2,000 character explanation. Each user can report a listing once. The Reports page shows only their own complaints, status and administrator response. Admins review complaints under Admin > Reports and can resolve or dismiss them with an explanation. Decisions do not automatically hide listings; existing moderation controls remain available. Complaint records retain the listing title if the listing is deleted. Trade disputes are a separate upcoming feature.
+
+
+### Exchange disputes
+
+Participants can open one dispute on an accepted or completed exchange. An open dispute blocks confirmation. Admins review disputes under Admin > Disputes; an admin cannot decide their own exchange. Cancelling an accepted exchange puts both listings on an administrator pause. Completed exchanges cannot be reversed. Details: [Disputes](docs/technical/DISPUTES.md).

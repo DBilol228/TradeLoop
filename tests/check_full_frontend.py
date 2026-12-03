@@ -4,6 +4,8 @@ import copy
 import json
 import re
 from io import BytesIO
+from email import policy
+from email.parser import BytesParser
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from PIL import Image
@@ -12,6 +14,7 @@ from playwright.sync_api import sync_playwright
 parser = argparse.ArgumentParser()
 parser.add_argument('--screenshots', action='store_true', help='Save design screenshots')
 parser.add_argument('--url', default='http://127.0.0.1:8000')
+parser.add_argument('--interactions-only', action='store_true', help='Run form and workflow checks without repeating the full screen matrix')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 screens = root / 'design' / 'screens'
@@ -24,6 +27,9 @@ png = photo.getvalue()
 class MockAPI:
     def __init__(self):
         self.writes = []
+        self.chat_messages = []
+        self.reviews = []
+        self.chat_fail = False
         self.current = 1
         self.ai_configured = True
         self.ai_mode = 'success'
@@ -55,6 +61,11 @@ class MockAPI:
         method=request.method
         query={key:values[0] for key,values in parse_qs(parsed.query).items()}
         payload=request.post_data_json if 'application/json' in request.headers.get('content-type','') else {}
+        if 'multipart/form-data' in request.headers.get('content-type','') and (path=='/listings/save' or path.endswith('/editor')):
+            message=BytesParser(policy=policy.default).parsebytes(('Content-Type: '+request.headers['content-type']+'\r\n\r\n').encode()+request.post_data_buffer)
+            parts=list(message.iter_parts())
+            payload=json.loads(next(part.get_payload(decode=True).decode('utf-8') for part in parts if part.get_param('name',header='content-disposition')=='payload'))
+            payload['_upload_count']=sum(part.get_param('name',header='content-disposition')=='files' for part in parts)
         if method!='GET': self.writes.append((method,path,copy.deepcopy(payload)))
         try:
             status,result=self.handle(method,path,query,payload or {})
@@ -67,12 +78,73 @@ class MockAPI:
         parts=path.strip('/').split('/')
         limit=int(query.get('limit',20));offset=int(query.get('offset',0))
         user=self.users[self.current]
+        if (path=='/listings/save' and method=='POST') or (path.endswith('/editor') and method=='PUT'):
+            uploads=body.pop('_upload_count',0)
+            if method=='POST':
+                status,item=self.handle('POST','/listings',query,body)
+                item=self.listings[item['id']]
+            else:
+                status=200;item=self.listings[int(parts[1])];item.update(body)
+            for _ in range(uploads):item['images'].append({'id':501+len(item['images']),'image_url':'/media/listings/abcdef123456.png'})
+            return status,copy.deepcopy(item)
+        if len(parts)==3 and parts[0]=='trades' and parts[2]=='dispute': return 200,None
+        if path=='/admin/disputes': return 200,[]
+        if path=='/ai/search':
+            params={**body,'search':body.get('query','')}
+            status,page=self.handle('GET','/listings',params,{})
+            return status,{**page,'mode':'ai','terms':[body.get('query','')]}
+        if path=='/ai/listing-draft':
+            return 200,{'title':'Photo draft','description':'Review this suggested description.','category_id':1,'subcategory_id':None,'brand':None,'model':None,'estimated_value':None,'confidence':'low','note':'Review before posting.'}
+        if path=='/admin/ai-usage':
+            return 200,{'totals':{'requests':0,'prompt_tokens':None,'completion_tokens':None,'estimated_cost_usd':None,'priced_requests':0,'errors':0},'groups':[],'records':[]}
+        if len(parts)==3 and parts[2]=='reviews':
+            identifier=int(parts[1])
+            if parts[0]=='users':
+                rows=sorted([item for item in self.reviews if item['recipient_id']==identifier],key=lambda item:-item['id'])
+                return 200,{**self.page(rows,limit,offset),'average_rating':sum(item['rating'] for item in rows)/len(rows) if rows else None}
+            if parts[0]=='trades':
+                rows=[item for item in self.reviews if item['trade_id']==identifier]
+                if method=='POST':
+                    trade=self.trades[identifier]
+                    if trade['status']!='completed' or any(item['author']['id']==self.current for item in rows):return 409,{'detail':'Review unavailable'}
+                    recipient=trade['receiver_id'] if trade['sender_id']==self.current else trade['sender_id']
+                    review={'id':len(self.reviews)+1,'trade_id':identifier,'author':copy.deepcopy(user),'recipient_id':recipient,'rating':body['rating'],'comment':body.get('comment'),'created_at':'2026-12-01T12:00:00Z'}
+                    self.reviews.append(review);return 201,copy.deepcopy(review)
+                return 200,copy.deepcopy(rows)
+        if path=='/chat/unread':
+            counts={}
+            for message in self.chat_messages:
+                if message['sender_id']!=self.current and not message['read_at']:
+                    counts[str(message['trade_id'])]=counts.get(str(message['trade_id']),0)+1
+            return 200,{'total':sum(counts.values()),'trades':counts}
+        if len(parts)>=3 and parts[0]=='trades' and parts[2]=='messages':
+            trade_id=int(parts[1])
+            if len(parts)==4:
+                for message in self.chat_messages:
+                    if message['trade_id']==trade_id and message['id']<=body['through_id'] and message['sender_id']!=self.current:
+                        message['read_at']='2026-12-01T12:00:00Z'
+                return 204,None
+            if method=='POST':
+                if self.chat_fail:return 503,{'detail':'temporary_failure'}
+                message={'id':max([row['id'] for row in self.chat_messages]+[0])+1,'trade_id':trade_id,'sender_id':self.current,'body':body['body'],'created_at':'2026-12-01T12:00:00Z','read_at':None}
+                self.chat_messages.append(message);return 201,copy.deepcopy(message)
+            messages=[row for row in self.chat_messages if row['trade_id']==trade_id]
+            if 'before_id' in query:messages=[row for row in messages if row['id']<int(query['before_id'])]
+            if 'after_id' in query:messages=[row for row in messages if row['id']>int(query['after_id'])];messages=messages[:limit]
+            else:messages=messages[-limit:]
+            return 200,copy.deepcopy(messages)
         if path=='/assistant/status': return 200,{'configured':self.ai_configured}
         if path=='/assistant/chat':
             if self.ai_mode=='limit': return 429,{'detail':'assistant_rate_limit'}
             return 200,{'answer':'Here is a matching listing. <img src=x onerror="window.aiInjected=true">','listings':[copy.deepcopy(self.listings[2])]}
         if path=='/auth/login': return 200,{'access_token':'mock-token','token_type':'bearer'}
         if path=='/auth/register': return 201,{**user,'username':body['username'],'role':'user'}
+        if path in ('/auth/forgot-password','/auth/request-email-verification'):
+            return 200,{'message':'email_requested','delivery':'local'}
+        if path in ('/auth/reset-password','/auth/verify-email'):
+            if body.get('token')!='A'*43: return 400,{'detail':'invalid_or_expired_token'}
+            if path.endswith('verify-email'): user['is_email_verified']=True
+            return 200,{'message':'complete'}
         if path in ('/auth/me','/users/me'):
             if method=='PATCH': user.update(body)
             return 200,copy.deepcopy(user)
@@ -151,6 +223,8 @@ class MockAPI:
             return 200,{'offered_value':a,'requested_value':b,'value_difference':abs(a-b),'percentage_difference':round(percent,2),'closeness_score':round(100-percent),'currency':'USD'}
         if path in ('/trades','/admin/trades'):
             if method=='POST':
+                body={**body,'offered_listing_id':body.get('offered_listing_id') or body['offered_listing_ids'][0],
+                      'requested_listing_id':body.get('requested_listing_id') or body['requested_listing_ids'][0]}
                 identifier=max(self.trades)+1;trade={**copy.deepcopy(self.trades[11]),**body,'id':identifier,'sender_id':self.current,'receiver_id':self.listings[body['requested_listing_id']]['owner_id'],'status':'pending'};self.trades[identifier]=trade;return 201,trade
             rows=list(self.trades.values())
             if query.get('direction')=='incoming':rows=[trade for trade in rows if trade['receiver_id']==self.current]
@@ -201,8 +275,9 @@ with sync_playwright() as p:
     page.goto(args.url,wait_until='domcontentloaded');ready(page)
     views=['','catalog','catalog/products','catalog/vehicles','catalog/properties','how','listing/2','dashboard','my-listings','profile/2','settings','favorites','create','edit/1','trades','trades/11','offer/2','notifications','matches','admin/overview','admin/users','admin/listings','admin/trades','admin/categories']
     count=0
+    views += ['forgot-password','reset-password?token='+'A'*43,'verify-email?token='+'A'*43]
     captures={'':'home','dashboard':'dashboard','settings':'settings','edit/1':'editor','listing/2':'listing','trades/11':'trade','admin/overview':'admin','matches':'matches'}
-    for language in ('en','ru','tg'):
+    for language in (() if args.interactions_only else ('en','ru','tg')):
         page.locator('#language-select').select_option(language);ready(page)
         for theme in ('light','dark'):
             if page.locator('html').get_attribute('data-theme')!=theme:
@@ -244,7 +319,8 @@ with sync_playwright() as p:
     page.locator('#listing-form button[type="submit"]').click()
     page.wait_for_url(re.compile(r'.*#/listing/1$'));ready(page)
     assert api.listings[1]['title']=='Updated camera'
-    assert any(method=='POST' and path=='/listings/1/images' for method,path,_ in api.writes)
+    assert any(method=='PUT' and path=='/listings/1/editor' for method,path,_ in api.writes)
+    assert len(api.listings[1]['images'])>1
     visit(page,'create')
     page.locator('[name="title"]').fill('A new camera')
     page.locator('textarea[name="description"]').fill('A new example listing with a long description')
@@ -254,12 +330,61 @@ with sync_playwright() as p:
     page.wait_for_url(re.compile(r'.*#/listing/7$'));ready(page)
     assert api.listings[7]['title']=='A new camera'
     visit(page,'offer/2')
+    page.locator('#offer-form [name=offered_listing_id]').first.check()
     page.locator('#offer-form button').click()
     page.wait_for_url(re.compile(r'.*#/trades/13$'));ready(page)
     visit(page,'trades/11')
+    page.locator('[data-open-chat]').click()
+    page.wait_for_function("!document.querySelector('#chat-messages .muted')?.textContent.includes('Loading')")
+    page.locator('#chat-body').fill('Hello! <img src=x onerror="window.chatInjected=true">')
+    page.locator('#trade-chat-form button').click()
+    page.locator('.chat-mine').wait_for()
+    assert '<img' in page.locator('.chat-mine p').inner_text()
+    assert not page.evaluate('Boolean(window.chatInjected)')
+    assert page.locator('#chat-body').input_value()==''
+    api.chat_fail=True
+    page.locator('#chat-body').fill('Keep this message after an error')
+    page.locator('#trade-chat-form button').click()
+    page.wait_for_function("document.querySelector('#chat-status').textContent.length>0")
+    assert page.locator('#chat-body').input_value()=='Keep this message after an error'
+    api.chat_fail=False
+    page.locator('#trade-chat-form button').click()
+    page.wait_for_function("document.querySelectorAll('.chat-mine').length===2")
+    api.chat_messages.append({'id':3,'trade_id':11,'sender_id':2,'body':'Tomorrow works for me.','created_at':'2026-12-01T12:01:00Z','read_at':None})
+    page.wait_for_function("document.querySelector('#chat-messages').textContent.includes('Tomorrow works for me.')")
+    page.wait_for_function("document.querySelector('#chat-body').value===''")
+    assert any(path=='/trades/11/messages/read' for _,path,_ in api.writes)
+    for width in (390,768,1440):
+        page.set_viewport_size({'width':width,'height':900})
+        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+    page.set_viewport_size({'width':1440,'height':1000})
     page.locator('[data-trade-action="accept"]').click();page.locator('#confirm-yes').click()
     page.wait_for_function("document.querySelector('[data-trade-action=confirm]') !== null")
     assert api.trades[11]['status']=='accepted'
+    assert page.locator('#review-form').count()==0
+    api.trades[11].update(status='completed',sender_confirmed=True,receiver_confirmed=True)
+    page.evaluate('render(true)');ready(page)
+    page.locator('#review-form').wait_for()
+    page.locator('#review-form [name=rating][value="5"]').check()
+    page.locator('#review-form [name=comment]').fill('Great exchange! <img src=x onerror="window.reviewInjected=true">')
+    page.locator('#language-select').select_option('ru');ready(page)
+    page.locator('#review-form').wait_for()
+    assert page.locator('#review-form [name=rating][value="5"]').is_checked()
+    assert 'Great exchange!' in page.locator('#review-form [name=comment]').input_value()
+    for width in (390,768,1440):
+        page.set_viewport_size({'width':width,'height':900})
+        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+    page.locator('#review-form button').click()
+    page.locator('.review-saved').wait_for()
+    assert page.locator('#review-form').count()==0
+    assert '<img' in page.locator('.review-comment').inner_text()
+    assert not page.evaluate('Boolean(window.reviewInjected)')
+    visit(page,'profile/2')
+    page.locator('.review-summary').wait_for()
+    assert '5' in page.locator('.review-summary strong').inner_text()
+    assert page.locator('.review-card').count()==1
+    page.locator('#language-select').select_option('en');ready(page)
+    page.set_viewport_size({'width':1440,'height':1000})
     visit(page,'notifications')
     page.locator('[data-action="read-all"]').click()
     page.wait_for_function("document.querySelectorAll('[data-read-note]').length===0")
@@ -319,6 +444,29 @@ with sync_playwright() as p:
     guest=browser.new_context(viewport={'width':390,'height':850})
     guest.route('**/*',api.respond)
     guest_page=guest.new_page();guest_page.goto(args.url,wait_until='domcontentloaded');ready(guest_page)
+    guest_page.on('pageerror',lambda error:errors.append(str(error)))
+    visit(guest_page,'login')
+    guest_page.locator('a[href="#/forgot-password"]').click();ready(guest_page)
+    guest_page.locator('#forgot-password-form [name=email]').fill('mira@example.com')
+    guest_page.locator('#forgot-password-form button').click()
+    guest_page.locator('.account-local-note').wait_for()
+    assert '.local/mail' in guest_page.locator('.account-local-note').inner_text()
+    visit(guest_page,'reset-password?token='+'A'*43)
+    guest_page.locator('[name=new_password]').fill('NewPassword123!')
+    guest_page.locator('[name=repeat_password]').fill('DifferentPassword123!')
+    before=len(api.writes)
+    guest_page.locator('#reset-password-form button').click()
+    assert guest_page.locator('.form-error').inner_text()
+    assert len(api.writes)==before
+    guest_page.locator('[name=repeat_password]').fill('NewPassword123!')
+    guest_page.locator('#reset-password-form button').click()
+    guest_page.wait_for_url(re.compile(r'.*#/reset-password$'));ready(guest_page)
+    assert guest_page.evaluate("sessionStorage.getItem('tradeloop-token')") is None
+    assert guest_page.locator('.auth-panel h1').inner_text()==guest_page.evaluate("translate('passwordResetDone')")
+    visit(guest_page,'verify-email?token='+'B'*43)
+    guest_page.locator('#verify-email-form button').click()
+    guest_page.wait_for_function("!document.querySelector('#verify-email-form')")
+    assert guest_page.locator('.auth-panel .muted').inner_text()==guest_page.evaluate("translate('invalidLink')")
     for view in ('login','register','dashboard'):
         visit(guest_page,view)
         assert not guest_page.evaluate('document.documentElement.scrollWidth > innerWidth')
@@ -327,5 +475,15 @@ with sync_playwright() as p:
     guest_page.locator('[name="password"]').fill('TestingPassword123!')
     guest_page.locator('#auth-form button').click()
     guest_page.wait_for_url(re.compile(r'.*#/dashboard$'));ready(guest_page)
+    visit(guest_page,'settings')
+    guest_page.locator('[data-account-action=request-verification]').click()
+    guest_page.locator('#email-verification .account-local-note').wait_for()
+    visit(guest_page,'verify-email?token='+'A'*43)
+    guest_page.locator('#verify-email-form button').click()
+    guest_page.wait_for_url(re.compile(r'.*#/verify-email$'));ready(guest_page)
+    visit(guest_page,'settings')
+    assert guest_page.locator('#email-verification strong').inner_text()==guest_page.evaluate("translate('emailConfirmed')")
+    assert guest_page.locator('[data-account-action=request-verification]').count()==0
+    assert not errors,errors
     guest.close();browser.close()
 print(f'PASS: {count} translated/themed screen renders, mobile widths, forms, uploads, exchanges, moderation, categories, login, and assistant chat. All API data mocked.')

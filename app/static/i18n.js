@@ -11,3 +11,5 @@ window.translate = (key, params = {}) => {
   for (const [name, replacement] of Object.entries(params)) value = value.replaceAll(`{${name}}`, String(replacement));
   return value;
 };
+
+window.translations.authLimit=['Too many attempts. Please wait before trying again.','Слишком много попыток. Подождите перед повторным запросом.','К?шиш?о зиёданд. Пеш аз к?шиши нав интизор шавед.'];

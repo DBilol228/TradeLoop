@@ -6,6 +6,7 @@ from sqlalchemy import (
     ForeignKey,
     String,
     Text,
+    UniqueConstraint,
     func
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -36,3 +37,24 @@ class Trade(Base):
     receiver = relationship("User", foreign_keys=[receiver_id])
     offered_listing = relationship("Listing",foreign_keys=[offered_listing_id])
     requested_listing = relationship("Listing",foreign_keys=[requested_listing_id])
+    items = relationship("TradeItem", cascade="all, delete-orphan", lazy="selectin", order_by="TradeItem.id")
+
+    @property
+    def offered_listing_ids(self):
+        return [item.listing_id for item in self.items if item.side == "offered"] or [self.offered_listing_id]
+
+    @property
+    def requested_listing_ids(self):
+        return [item.listing_id for item in self.items if item.side == "requested"] or [self.requested_listing_id]
+
+
+class TradeItem(Base):
+    __tablename__ = "trade_items"
+    __table_args__ = (
+        CheckConstraint("side IN ('offered', 'requested')"),
+        UniqueConstraint("trade_id", "listing_id"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    trade_id: Mapped[int] = mapped_column(ForeignKey("trades.id", ondelete="CASCADE"), index=True)
+    listing_id: Mapped[int] = mapped_column(ForeignKey("listings.id"), index=True)
+    side: Mapped[str] = mapped_column(String(10))

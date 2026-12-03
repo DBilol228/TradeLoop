@@ -1,0 +1,20 @@
+.trade-chat { margin-top: 24px; padding: 28px; scroll-margin-top: 95px; }
+.trade-chat .section-heading { margin-bottom: 10px; gap: 12px; flex-wrap: wrap; }
+.trade-chat h2 { margin: 0; font-size: 24px; }
+.chat-help { font-size: 16px; line-height: 1.65; max-width: 720px; }
+.chat-messages { display: flex; flex-direction: column; gap: 14px; height: 360px; overflow-y: auto; overscroll-behavior: contain; background: var(--subtle); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 18px 0 12px; }
+.chat-message { max-width: 80%; width: fit-content; align-self: flex-start; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; background: var(--surface); padding: 12px 16px; }
+.chat-mine { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--pale); }
+.chat-message p { font-size: 16px; line-height: 1.6; margin: 0 0 7px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-meta { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 12px; }
+.chat-empty { text-align: center; margin: auto; font-size: 16px; }
+#trade-chat-form { display: grid; gap: 10px; }
+#trade-chat-form label { font-size: 14px; font-weight: 650; }
+#chat-body { width: 100%; min-height: 90px; max-height: 240px; resize: vertical; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 14px; border-radius: 12px; font: inherit; font-size: 16px; }
+#chat-body:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
+.chat-compose-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+.chat-unread,.chat-total { background: var(--pale); color: var(--blue); border-radius: 20px; padding: 5px 10px; font-size: 14px; font-weight: 650; }
+.chat-unread[hidden] { display: none; }
+.chat-total { margin-left: auto; }
+.trade-card-actions { flex-wrap: wrap; }
+@media(max-width:600px) { .trade-chat { padding: 18px; } .chat-messages { padding: 12px; height: 320px; } .chat-message { max-width: 94%; padding: 10px 12px; } }

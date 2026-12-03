@@ -29,6 +29,7 @@ class UserResponse(UserPublicResponse):
     email: EmailStr
     role: Literal["user", "admin"]
     is_active: bool
+    is_email_verified: bool
 
 class UserProfileResponse(UserPublicResponse):
     active_listing_count: int = Field(ge=0)

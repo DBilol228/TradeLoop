@@ -17,14 +17,15 @@ def hash_password(password: str) -> str:
 def verify_password(password: str, hashed_password: str) -> bool:
     return password_hasher.verify(password, hashed_password)
 
-def create_access_token(user_id: int) -> str:
+def create_access_token(user_id: int, token_version: int = 0) -> str:
     expires_at = datetime.now(timezone.utc) + timedelta(
         minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
     )
 
     payload = {
         "sub": str(user_id),
-        "exp": expires_at
+        "exp": expires_at,
+        "ver": token_version
     }
 
     return jwt.encode(
@@ -54,11 +55,16 @@ def get_current_user(
             options={"require": ["sub", "exp"]}
         )
         user_id = int(payload["sub"])
+        token_version = payload.get("ver", 0)
+        if type(token_version) is not int or token_version < 0:
+            raise ValueError("Invalid token version")
 
     except (InvalidTokenError, ValueError, TypeError):
         raise unauthorized
     user = db.get(User, user_id)
     if user is None:
+        raise unauthorized
+    if user.token_version != token_version:
         raise unauthorized
     if not user.is_active:
         raise HTTPException(
@@ -76,3 +82,12 @@ def require_admin(
             detail="Admin access required"
         )
     return current_user
+
+
+def get_optional_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+    db: Session = Depends(get_db),
+) -> User | None:
+    if credentials is None:
+        return None
+    return get_current_user(credentials, db)

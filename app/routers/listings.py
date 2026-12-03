@@ -6,7 +6,9 @@ import logging
 from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.exc import IntegrityError
-from app.core.security import get_current_user
+from app.core.security import get_current_user, get_optional_user
+from app.services.listing_access import public_listing_conditions, visible_listing
+from app.services.listing_search import text_search
 from app.database.database import get_db
 from app.models.category import Category, Subcategory
 from app.models.listing import Listing, ListingPreference
@@ -21,7 +23,7 @@ from app.schemas.listing import (
 from app.schemas.product import ProductDetailCreate, ProductDetailUpdate
 from app.schemas.vehicle import VehicleDetailCreate, VehicleDetailUpdate
 from app.schemas.property import PropertyDetailCreate, PropertyDetailUpdate
-from fastapi import File, UploadFile
+from fastapi import File, Form, UploadFile
 from app.models.listing import ListingImage
 from app.schemas.listing import ListingImageResponse
 from app.services.uploads import MEDIA_DIR, save_listing_image
@@ -99,6 +101,81 @@ def check_category(db, category_id, subcategory_id):
                 detail="Subcategory does not belong to this category"
             )
     return category
+
+
+async def save_editor(payload, files, db, current_user, listing_id=None):
+    """Validate first, then commit core, details, preferences and uploads together."""
+    files = files or []
+    paths = []
+    committed = False
+    try:
+        try:
+            data = ListingCreate.model_validate_json(payload)
+        except ValidationError as error:
+            raise HTTPException(422, detail=error.errors(include_url=False, include_context=False, include_input=False))
+        category = check_category(db, data.category_id, data.subcategory_id)
+        detail_field, detail_class = {
+            "products": ("product", ProductDetail),
+            "vehicles": ("vehicle", VehicleDetail),
+            "properties": ("property_detail", PropertyDetail),
+        }[category.slug]
+        detail = getattr(data, detail_field)
+        if detail is None:
+            raise HTTPException(400, detail="Details must match the listing category")
+        for preference in data.preferences:
+            check_category(db, preference.category_id, preference.subcategory_id)
+        if len(files) > 10:
+            raise HTTPException(400, detail="A listing can have up to 10 images")
+        uploads = []
+        for file in files:
+            path, url = await save_listing_image(file)
+            paths.append(path)
+            uploads.append(url)
+        if listing_id is None:
+            listing = Listing(owner_id=current_user.id, category_id=data.category_id, subcategory_id=data.subcategory_id)
+            db.add(listing)
+        else:
+            listing = get_owned_listing(db, listing_id, current_user)
+            if (listing.category_id, listing.subcategory_id) != (data.category_id, data.subcategory_id):
+                raise HTTPException(400, detail="An existing listing category cannot be changed")
+        if len(listing.images) + len(uploads) > 10:
+            raise HTTPException(400, detail="A listing can have up to 10 images")
+        for name in ("title", "description", "estimated_value", "city", "condition"):
+            setattr(listing, name, getattr(data, name))
+        existing_detail = getattr(listing, detail_field)
+        if existing_detail is None:
+            setattr(listing, detail_field, detail_class(**detail.model_dump()))
+        else:
+            for name, value in detail.model_dump().items():
+                setattr(existing_detail, name, value)
+        listing.preferences = [ListingPreference(**value.model_dump()) for value in data.preferences]
+        for url in uploads:
+            listing.images.append(ListingImage(image_url=url))
+        db.commit()
+        committed = True
+        db.refresh(listing)
+        return listing
+    except Exception:
+        db.rollback()
+        if not committed:
+            for path in paths:
+                path.unlink(missing_ok=True)
+        raise
+    finally:
+        for file in files:
+            await file.close()
+
+
+@router.post("/save", response_model=ListingResponse, status_code=201)
+async def create_listing_editor(payload: str = Form(...), files: list[UploadFile] | None = File(None),
+                                db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    return await save_editor(payload, files, db, current_user)
+
+
+@router.put("/{listing_id}/editor", response_model=ListingResponse)
+async def update_listing_editor(listing_id: int, payload: str = Form(...), files: list[UploadFile] | None = File(None),
+                                db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    return await save_editor(payload, files, db, current_user, listing_id)
 
 @router.post("", response_model=ListingResponse, status_code=201)
 def create_listing(
@@ -179,12 +256,9 @@ def get_listings(
     ):
         if minimum is not None and maximum is not None and minimum > maximum:
             raise HTTPException(status_code=422, detail=f"Minimum {name} cannot exceed maximum")
-    query = select(Listing).where(Listing.status == "available")
+    query = select(Listing).where(*public_listing_conditions())
     if search:
-        query = query.where(or_(
-            Listing.title.icontains(search, autoescape=True),
-            Listing.description.icontains(search, autoescape=True)
-        ))
+        query = query.where(text_search(search))
     if category_id is not None:
         query = query.where(Listing.category_id == category_id)
     if subcategory_id is not None:
@@ -314,16 +388,15 @@ def update_listing_status(
 def get_similar_listings(
     listing_id: int,
     limit: int = Query(default=12, ge=1, le=100),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    viewer: User | None = Depends(get_optional_user)
 ):
-    listing = db.get(Listing, listing_id)
-    if listing is None:
-        raise HTTPException(status_code=404, detail="Listing not found")
+    listing = visible_listing(db, listing_id, viewer)
     query = select(Listing).where(
         Listing.id != listing.id,
         Listing.owner_id != listing.owner_id,
         Listing.category_id == listing.category_id,
-        Listing.status == "available"
+        *public_listing_conditions()
     ).options(selectinload(Listing.images))
     query = query.order_by(
         case((Listing.subcategory_id == listing.subcategory_id, 0), else_=1),
@@ -334,11 +407,8 @@ def get_similar_listings(
     return db.scalars(query.limit(limit)).all()
 
 @router.get("/{listing_id}", response_model=ListingResponse)
-def get_listing(listing_id: int,db: Session = Depends(get_db)):
-    listing = db.get(Listing, listing_id)
-    if listing is None:
-        raise HTTPException(status_code=404, detail="Listing not found")
-    return listing
+def get_listing(listing_id: int, db: Session = Depends(get_db), viewer: User | None = Depends(get_optional_user)):
+    return visible_listing(db, listing_id, viewer)
 
 @router.patch("/{listing_id}", response_model=ListingResponse)
 def update_listing(

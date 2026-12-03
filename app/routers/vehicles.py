@@ -8,6 +8,8 @@ from app.models.category import Category
 from app.models.listing import Listing
 from app.models.vehicle import VehicleDetail
 from app.schemas.listing import ListingPageResponse
+from app.services.listing_access import public_listing_conditions
+from app.services.listing_search import text_search
 
 router = APIRouter(prefix="/vehicles", tags=["Vehicles"])
 
@@ -48,14 +50,11 @@ def get_vehicles(
         .join(VehicleDetail, VehicleDetail.listing_id == Listing.id)
         .where(
             Category.slug == "vehicles",
-            Listing.status == "available"
+            *public_listing_conditions()
         )
     )
     if search:
-        query = query.where(or_(
-            Listing.title.icontains(search, autoescape=True),
-            Listing.description.icontains(search, autoescape=True)
-        ))
+        query = query.where(text_search(search))
     if subcategory_id is not None:
         query = query.where(Listing.subcategory_id == subcategory_id)
     if brand:

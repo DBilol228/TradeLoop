@@ -27,7 +27,14 @@ def update_my_profile(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
+    current_user = db.scalar(select(User).where(User.id == current_user.id).with_for_update().execution_options(populate_existing=True))
     changes = data.model_dump(exclude_unset=True)
+    if "email" in changes and changes["email"] != current_user.email:
+        current_user.is_email_verified = False
+        current_user.email_verification_token_hash = None
+        current_user.email_verification_expires_at = None
+        current_user.password_reset_token_hash = None
+        current_user.password_reset_expires_at = None
     for field, value in changes.items():
         setattr(current_user, field, value)
     try:

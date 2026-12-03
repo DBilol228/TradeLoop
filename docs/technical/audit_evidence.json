@@ -1,0 +1,5005 @@
+{
+  "date": "2026-12-01",
+  "python": "3.13.15",
+  "files": [
+    {
+      "path": "app/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "symbols": []
+    },
+    {
+      "path": "app/core/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "symbols": []
+    },
+    {
+      "path": "app/core/config.py",
+      "lines": 36,
+      "sha256": "d1275e389223b73b5b7bac4a56fad3f90c3942e54a3f6648eacc7a608ed6d9a7",
+      "symbols": [
+        {
+          "name": "Settings",
+          "line": 7,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/core/security.py",
+      "lines": 84,
+      "sha256": "3d659e99c554a1cb49dd0d86de762021e5b6cfa4f1a368030b4e2538b8c086b5",
+      "symbols": [
+        {
+          "name": "hash_password",
+          "line": 14,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_password",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "create_access_token",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_current_user",
+          "line": 39,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "require_admin",
+          "line": 76,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "symbols": []
+    },
+    {
+      "path": "app/database/base.py",
+      "lines": 4,
+      "sha256": "37d085d920e5ccf7f88ec53610b6edd79037062ad86474cf72673c05f45f30e6",
+      "symbols": [
+        {
+          "name": "Base",
+          "line": 3,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/database.py",
+      "lines": 26,
+      "sha256": "89486d0567844cc1d545b82cdeff46e7637a85ad63ed36d319804c3357af6e96",
+      "symbols": [
+        {
+          "name": "get_db",
+          "line": 21,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/migrations/env.py",
+      "lines": 39,
+      "sha256": "4d77fa4c23cb4d14a9465e64e319f78fbdd5aca4c4f3b70f64317b72ea32042c",
+      "symbols": [
+        {
+          "name": "run_migrations_offline",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run_migrations_online",
+          "line": 25,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/migrations/versions/0001_existing_users.py",
+      "lines": 27,
+      "sha256": "fad0720ddc171b238dd526735ba22d0f6a8716a4b59bba9f1ce9f8cfe9eafdd9",
+      "symbols": [
+        {
+          "name": "upgrade",
+          "line": 10,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "downgrade",
+          "line": 26,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/migrations/versions/55409bfb527f_add_listing_reports.py",
+      "lines": 51,
+      "sha256": "fc572f81f46049a2a3b8e3737a63f4d34b7aa4c6d088a21b69fbc52fd8f91592",
+      "symbols": [
+        {
+          "name": "upgrade",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "downgrade",
+          "line": 46,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/migrations/versions/9e8d6db64fa2_add_admin_pause_flag.py",
+      "lines": 32,
+      "sha256": "7de370fb97e64d8ac5b39001c4f6251fa2a345fcaba0a7b2592e7805fbb78a0a",
+      "symbols": [
+        {
+          "name": "upgrade",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "downgrade",
+          "line": 28,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/migrations/versions/a1d52e3b7890_add_trade_messages.py",
+      "lines": 26,
+      "sha256": "0d29980d7551d4b87da0e202a0de8d11f860b24f3ea385c3a013d8b27e934996",
+      "symbols": [
+        {
+          "name": "upgrade",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "downgrade",
+          "line": 25,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/migrations/versions/aed6ba947c71_create_remaining_tradeloop_tables.py",
+      "lines": 208,
+      "sha256": "fe970804fc1eef3dfc3e7d238a4ccc3f1fedd5b4d5833d19eacff94b8774f64c",
+      "symbols": [
+        {
+          "name": "upgrade",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "downgrade",
+          "line": 178,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/migrations/versions/b2e63f4c8901_add_trade_reviews.py",
+      "lines": 28,
+      "sha256": "e431c0a4f2cfa147a62829f44acd804baddb85ac36b8b6d55e1dea68b92aa60e",
+      "symbols": [
+        {
+          "name": "upgrade",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "downgrade",
+          "line": 27,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/migrations/versions/bd2a4820a00a_describe_the_change.py",
+      "lines": 32,
+      "sha256": "b4dccf2a6d980ccb9bf7d1feb61ca50e429e51410e858665ae52355dec41a150",
+      "symbols": [
+        {
+          "name": "upgrade",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "downgrade",
+          "line": 28,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/database/migrations/versions/c810d2cb4c96_add_email_verification_and_password_.py",
+      "lines": 42,
+      "sha256": "ccb5d72a1d425178153d9fb01fbf0b25931f3da7c63efcddb4597b82d461a15d",
+      "symbols": [
+        {
+          "name": "upgrade",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "downgrade",
+          "line": 33,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/main.py",
+      "lines": 53,
+      "sha256": "d116ca0ebaeb09e9118cf29ad5279c321c491e4261c607e627ce080404fb2782",
+      "symbols": [
+        {
+          "name": "homepage",
+          "line": 49,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/__init__.py",
+      "lines": 12,
+      "sha256": "6b6b4b3ff90134433ec048a6cfb54b6e32e5d067f2cc9f3db85ccae24b3fe05a",
+      "symbols": []
+    },
+    {
+      "path": "app/models/category.py",
+      "lines": 18,
+      "sha256": "09aca34fcc4d6935e5840ee843ead27f83dc386eaa4054ac9844ba5f02b5bed1",
+      "symbols": [
+        {
+          "name": "Category",
+          "line": 5,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Subcategory",
+          "line": 12,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/favorite.py",
+      "lines": 13,
+      "sha256": "12d9b82b153d9b68c883de19bd5eed934aa5c887df74a4a24ff647ed1f664d46",
+      "symbols": [
+        {
+          "name": "Favorite",
+          "line": 6,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/listing.py",
+      "lines": 57,
+      "sha256": "3bf5960dcdc2de20213aac576768f77eafc7c85d9d87858cd4edfd5fb1e94d28",
+      "symbols": [
+        {
+          "name": "Listing",
+          "line": 16,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingImage",
+          "line": 45,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingPreference",
+          "line": 51,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/message.py",
+      "lines": 21,
+      "sha256": "f2b8b39a006ee5a631e12e390140a4a5cd594ec211dc4740ff2793cdfec88e8b",
+      "symbols": [
+        {
+          "name": "TradeMessage",
+          "line": 8,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/notification.py",
+      "lines": 20,
+      "sha256": "ac217d871b9eeaa6800ce19aeacb0b9df40f6b8e2389848f2bb3d79683820738",
+      "symbols": [
+        {
+          "name": "Notification",
+          "line": 12,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/product.py",
+      "lines": 9,
+      "sha256": "b55547f858c62ddd527a6b12073c1156139f863f3363a24e0f69bd1915fc3518",
+      "symbols": [
+        {
+          "name": "ProductDetail",
+          "line": 5,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/property.py",
+      "lines": 24,
+      "sha256": "469aee2a3cfdd5d56cfe461acef4d5d15a395005dd991d64e282e59885042c4d",
+      "symbols": [
+        {
+          "name": "PropertyDetail",
+          "line": 6,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/report.py",
+      "lines": 18,
+      "sha256": "6235d02eed1c90d908027bf227da26d8d1731ed6a8a22bca4c907d8ecd9005f0",
+      "symbols": [
+        {
+          "name": "Report",
+          "line": 6,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/review.py",
+      "lines": 23,
+      "sha256": "a7806ad4612464661ddde6a5ddf0e588eb58e1d93e768880e87b43642f30377e",
+      "symbols": [
+        {
+          "name": "Review",
+          "line": 7,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/trade.py",
+      "lines": 38,
+      "sha256": "4961968d1441cd3be8dddd47b9cebb6f7602d50340d6ddf23fc5a4fe47495300",
+      "symbols": [
+        {
+          "name": "Trade",
+          "line": 14,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/user.py",
+      "lines": 27,
+      "sha256": "6a4fbed9f187a536f947029cc6e51586666bf5aee6d7c70f8bdc97d49284db26",
+      "symbols": [
+        {
+          "name": "User",
+          "line": 6,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/models/vehicle.py",
+      "lines": 21,
+      "sha256": "fe31c6421a6b83797c9e0b6adf0cf6576a03fa6e2e6da52e6278cb0585d53c3b",
+      "symbols": [
+        {
+          "name": "VehicleDetail",
+          "line": 6,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "symbols": []
+    },
+    {
+      "path": "app/routers/account.py",
+      "lines": 48,
+      "sha256": "fcae69d24c623e5399959b361c69350011c8c8b2fe274621b4f263d53aa40969",
+      "symbols": [
+        {
+          "name": "client_ip",
+          "line": 14,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "forgot_password",
+          "line": 19,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "reset_password",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "request_verification",
+          "line": 36,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_email",
+          "line": 45,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/admin.py",
+      "lines": 158,
+      "sha256": "9095be099ef7adaabaf91dd7745b2262bad47502d2107a3f1255e07335068bf5",
+      "symbols": [
+        {
+          "name": "get_users",
+          "line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "change_user_status",
+          "line": 34,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_admin_listings",
+          "line": 61,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "moderate_listing",
+          "line": 87,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_admin_trades",
+          "line": 114,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_statistics",
+          "line": 130,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "count",
+          "line": 131,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/assistant.py",
+      "lines": 19,
+      "sha256": "dfe9d23781816db751565d29bf2ce3bd676184bb8b633b0724a28b1970a006fa",
+      "symbols": [
+        {
+          "name": "assistant_status",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "chat",
+          "line": 18,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/auth.py",
+      "lines": 67,
+      "sha256": "21efe287bfbf3ed66680c05739d178cf108bfe71fe323c51844372bcda6a5ea3",
+      "symbols": [
+        {
+          "name": "register",
+          "line": 15,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "login",
+          "line": 44,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read_current_user",
+          "line": 64,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/categories.py",
+      "lines": 178,
+      "sha256": "8c8ae04c5bd54e16d389876921555008932a6995f8c35c8c65b582d368a03837",
+      "symbols": [
+        {
+          "name": "get_categoriies",
+          "line": 14,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "create_category",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_subcategories",
+          "line": 36,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "create_subcategory",
+          "line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_category",
+          "line": 68,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "delete_category",
+          "line": 95,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_subcategory",
+          "line": 130,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "delete_subcategory",
+          "line": 156,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/favorites.py",
+      "lines": 76,
+      "sha256": "c30aff840ba76e4d34107fa8ecc7178ddf9a5359ddbf14a4ea0540883e19d905",
+      "symbols": [
+        {
+          "name": "add_favorite",
+          "line": 15,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_favorites",
+          "line": 40,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "remove_favorite",
+          "line": 61,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/listings.py",
+      "lines": 442,
+      "sha256": "a3264b03965a9d5c435128aaf6a1ab98cb893979419ea7d9ac84ab267a9592b7",
+      "symbols": [
+        {
+          "name": "delete_image_file",
+          "line": 32,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_owned_listing",
+          "line": 41,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "save_listing",
+          "line": 54,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_details",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "listing_page",
+          "line": 83,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "check_category",
+          "line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "create_listing",
+          "line": 104,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_listings",
+          "line": 151,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_my_listings",
+          "line": 252,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_product",
+          "line": 265,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_vehicle",
+          "line": 273,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_property",
+          "line": 281,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_preferences",
+          "line": 289,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_listing_status",
+          "line": 300,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_similar_listings",
+          "line": 314,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_listing",
+          "line": 337,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_listing",
+          "line": 344,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "delete_listing",
+          "line": 356,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload_listing_images",
+          "line": 381,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "delete_listing_image",
+          "line": 423,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/matches.py",
+      "lines": 18,
+      "sha256": "eccbb157a00f5bc69ce405f387371ad5e05aa548d58c32f73c1d4155f006bffc",
+      "symbols": [
+        {
+          "name": "get_matches",
+          "line": 12,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/messages.py",
+      "lines": 77,
+      "sha256": "f3c6e382cef6105837e575162b80961499017bcffe6d1db933224cabbd0e8d4c",
+      "symbols": [
+        {
+          "name": "participant_trade",
+          "line": 14,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "unread_messages",
+          "line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_messages",
+          "line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "send_message",
+          "line": 50,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read_messages",
+          "line": 70,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/notifications.py",
+      "lines": 77,
+      "sha256": "87d670103effaddd7d67a709bf06308336d9b162c98df3192a5e71ec79c300e0",
+      "symbols": [
+        {
+          "name": "get_notifications",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_unread_count",
+          "line": 34,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "mark_all_as_read",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "mark_as_read",
+          "line": 61,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/products.py",
+      "lines": 77,
+      "sha256": "d7dbda25b801d9b3de410a075c4acea4a30ebed1a9c44434165448449908ed83",
+      "symbols": [
+        {
+          "name": "get_products",
+          "line": 15,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/properties.py",
+      "lines": 93,
+      "sha256": "bef4bfdc752963a16fb01d6490861342c5aafdf0febb05388233c82541352d26",
+      "symbols": [
+        {
+          "name": "get_properties",
+          "line": 15,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/reports.py",
+      "lines": 43,
+      "sha256": "a4eef5bb87120ae89e5e19e2ce84c635aa1939d6d6cd20f3c183114e041ae4d7",
+      "symbols": [
+        {
+          "name": "create_report",
+          "line": 16,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "my_reports",
+          "line": 27,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "admin_reports",
+          "line": 31,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "decide_report",
+          "line": 37,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/reviews.py",
+      "lines": 47,
+      "sha256": "a43e50648b56d0d3678ed77ec9278e02f6642e900a6f0ef5812f70a4c827cb33",
+      "symbols": [
+        {
+          "name": "create_review",
+          "line": 16,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "trade_reviews",
+          "line": 34,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "user_reviews",
+          "line": 40,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/trades.py",
+      "lines": 125,
+      "sha256": "15eb8dcc03f78a20f1836c2a040219f6921736173a11a5569a1c75414c4b6816",
+      "symbols": [
+        {
+          "name": "send_trade_offer",
+          "line": 16,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_trades",
+          "line": 31,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_trade",
+          "line": 55,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "compare_listings",
+          "line": 77,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "save_trade_action",
+          "line": 84,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "accept_trade",
+          "line": 96,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "reject_trade",
+          "line": 104,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "cancel_trade",
+          "line": 112,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "confirm_trade",
+          "line": 120,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/users.py",
+      "lines": 159,
+      "sha256": "61f12ced0b73ae0ed7187846418c0118a6c8d778f598c085af2d83adfb7806dc",
+      "symbols": [
+        {
+          "name": "get_my_profile",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "update_my_profile",
+          "line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_user_listings",
+          "line": 52,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_public_profile",
+          "line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "delete_avatar_file",
+          "line": 100,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload_avatar",
+          "line": 110,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "remove_avatar",
+          "line": 141,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/routers/vehicles.py",
+      "lines": 100,
+      "sha256": "29107fbdb4bb8f77bc8faa7f94051e2791eeafaf04e15adc29609eb860df3f5d",
+      "symbols": [
+        {
+          "name": "get_vehicles",
+          "line": 15,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "symbols": []
+    },
+    {
+      "path": "app/schemas/account.py",
+      "lines": 25,
+      "sha256": "d97f871fb8fb082246aefcd8b7ea766348d73790e603799816e6e8408c7f4779",
+      "symbols": [
+        {
+          "name": "EmailLanguage",
+          "line": 5,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "PasswordResetEmail",
+          "line": 10,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "AccountToken",
+          "line": 14,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "PasswordReset",
+          "line": 19,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "AccountAction",
+          "line": 23,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/admin.py",
+      "lines": 20,
+      "sha256": "df241352ab85ac63a1e1359b084361849ba642eb322ca0a68ce374f975f9151c",
+      "symbols": [
+        {
+          "name": "UserStatusUpdate",
+          "line": 3,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "CategoryStatisticsResponse",
+          "line": 6,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "AdminStatisticsResponse",
+          "line": 12,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/assistant.py",
+      "lines": 26,
+      "sha256": "93452a0c56ec573589143a4d9db30eac812e34d9add3f123abbf941caf4ca911",
+      "symbols": [
+        {
+          "name": "ChatMessage",
+          "line": 6,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "AssistantRequest",
+          "line": 12,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "AssistantResponse",
+          "line": 20,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "AssistantStatus",
+          "line": 25,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/category.py",
+      "lines": 24,
+      "sha256": "77da1bd59654c456eaa2b6a2fa8bdd18c06c7b3244643b17a8c34d1a167c3560",
+      "symbols": [
+        {
+          "name": "CategoryCreate",
+          "line": 4,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "CategoryResponse",
+          "line": 8,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "SubcategoryCreate",
+          "line": 12,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "SubcategoryResponse",
+          "line": 16,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "CategoryUpdate",
+          "line": 20,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "SubcategoryUpdate",
+          "line": 23,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/favorite.py",
+      "lines": 12,
+      "sha256": "eb63525cb7d2d2cff8fdf17714956325b5075d6ddb86aece284de681c16844ec",
+      "symbols": [
+        {
+          "name": "FavoriteCreate",
+          "line": 5,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "FavoriteResponse",
+          "line": 8,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/listing.py",
+      "lines": 96,
+      "sha256": "1cf50bdf74677349882f726967fe91519f406402a6f54c319115632f230de4b1",
+      "symbols": [
+        {
+          "name": "ListingPreferenceCreate",
+          "line": 11,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingPreferenceResponse",
+          "line": 16,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingImageResponse",
+          "line": 20,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingCreate",
+          "line": 25,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingSummary",
+          "line": 44,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingResponse",
+          "line": 58,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "MatchResponse",
+          "line": 65,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingUpdate",
+          "line": 71,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingPreferencesUpdate",
+          "line": 86,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingStatusUpdate",
+          "line": 89,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingPageResponse",
+          "line": 92,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "validate_details",
+          "line": 38,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_required_fields",
+          "line": 80,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/message.py",
+      "lines": 29,
+      "sha256": "467e514cdc36e22908a094311a0aeb2455727d7e7edc4714b99260b13a87fc4b",
+      "symbols": [
+        {
+          "name": "MessageCreate",
+          "line": 6,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "MessageResponse",
+          "line": 12,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "MessageRead",
+          "line": 22,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "UnreadMessages",
+          "line": 27,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/notification.py",
+      "lines": 14,
+      "sha256": "e50bba007ac4b413c28be56f32872de94757dde37b696461b6538a8903d8ee3f",
+      "symbols": [
+        {
+          "name": "NotificationResponse",
+          "line": 4,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "UnreadCountResponse",
+          "line": 13,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/product.py",
+      "lines": 12,
+      "sha256": "4a4b70c94a44e0d3768a34cd22188e1eb111ec894821f427d9984a35615cc9ab",
+      "symbols": [
+        {
+          "name": "ProductDetailCreate",
+          "line": 3,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ProductDetailResponse",
+          "line": 7,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ProductDetailUpdate",
+          "line": 11,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/property.py",
+      "lines": 29,
+      "sha256": "5eb326bb7b5f7bc4b37cd3308201aa554c7af40e154b1b7f0bac7b66494eccd6",
+      "symbols": [
+        {
+          "name": "PropertyDetailCreate",
+          "line": 4,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "PropertyDetailResponse",
+          "line": 18,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "PropertyDetailUpdate",
+          "line": 22,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "validate_floors",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_area",
+          "line": 26,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/report.py",
+      "lines": 23,
+      "sha256": "40489420d155c068e05e240c2a4d56621413117b068a0f95e220cc31aa9dd3f0",
+      "symbols": [
+        {
+          "name": "ReportCreate",
+          "line": 5,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ReportDecision",
+          "line": 9,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ReportResponse",
+          "line": 14,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/review.py",
+      "lines": 32,
+      "sha256": "87e82ef2f19a59f90e7e49c9196e24ba3e0874202291347956e0c93f2cdf8eb7",
+      "symbols": [
+        {
+          "name": "ReviewCreate",
+          "line": 6,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ReviewResponse",
+          "line": 17,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ReviewPage",
+          "line": 27,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "empty_comment",
+          "line": 13,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/trade.py",
+      "lines": 39,
+      "sha256": "3b383a9b9d6820957ce2f27db338f95487b8967043c93b9f6becd383c71dc772",
+      "symbols": [
+        {
+          "name": "TradeCreate",
+          "line": 8,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TradeResponse",
+          "line": 19,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "FairTradeResponse",
+          "line": 33,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "validate_listings",
+          "line": 14,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/user.py",
+      "lines": 40,
+      "sha256": "9b5544a838567881db1b2738b04731b2892a56af173f2e03c052116e3b8478a1",
+      "symbols": [
+        {
+          "name": "UserCreate",
+          "line": 5,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "UserUpdate",
+          "line": 10,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "UserPublicResponse",
+          "line": 21,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "UserResponse",
+          "line": 28,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "UserProfileResponse",
+          "line": 34,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Token",
+          "line": 38,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "validate_required_fields",
+          "line": 15,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/schemas/vehicle.py",
+      "lines": 27,
+      "sha256": "8db285798c8dba57d9dea20e9054f6d5d9e6aad5e73dc68bcc95a89223837f2a",
+      "symbols": [
+        {
+          "name": "VehicleDetailCreate",
+          "line": 5,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "VehicleDetailResponse",
+          "line": 22,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "VehicleDetailUpdate",
+          "line": 26,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "validate_year",
+          "line": 17,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/services/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "symbols": []
+    },
+    {
+      "path": "app/services/account_email.py",
+      "lines": 65,
+      "sha256": "b0cc49fc187954ef711fcc2baac1ba741110a9c5da1cd7fe98c2ad8d85a8624d",
+      "symbols": [
+        {
+          "name": "check_delivery",
+          "line": 15,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "send_account_email",
+          "line": 23,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "deliver_account_email",
+          "line": 59,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/services/account_tokens.py",
+      "lines": 89,
+      "sha256": "d8f4680025427a5170a6405a84477260253e705fd6ad24326fed521fa4507b70",
+      "symbols": [
+        {
+          "name": "token_hash",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "limit_account_action",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "issue_token",
+          "line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "reset_recipient",
+          "line": 61,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "consume_token",
+          "line": 67,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/services/assistant.py",
+      "lines": 245,
+      "sha256": "0aa3a66be9867c38dfababbb0827b17c38f6065cfbce32a3f212ab408de10264",
+      "symbols": [
+        {
+          "name": "configured",
+          "line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "chat_slot",
+          "line": 33,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ToolInput",
+          "line": 53,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "SearchInput",
+          "line": 57,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingInput",
+          "line": 72,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "CompareInput",
+          "line": 76,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListingTools",
+          "line": 98,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "groq_completion",
+          "line": 170,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "answer_question",
+          "line": 199,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "check_range",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 99,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "summary",
+          "line": 103,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "accessible",
+          "line": 110,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "execute",
+          "line": 119,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/services/matching.py",
+      "lines": 104,
+      "sha256": "9c3502cfd7a9cf4d851c19410f9eefebc445e79fa6fdb20092450fa81788431c",
+      "symbols": [
+        {
+          "name": "matches_preferences",
+          "line": 7,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "matches_condition",
+          "line": 19,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "find_matches",
+          "line": 35,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/services/notifications.py",
+      "lines": 18,
+      "sha256": "583376b5728647a08f033ee5256aefdf6a1db82fd804bf5433bf1788289077c6",
+      "symbols": [
+        {
+          "name": "create_notification",
+          "line": 4,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/services/trading.py",
+      "lines": 199,
+      "sha256": "5e4a36e4149ef41ab4c9ad4a1c1b3be6d78da81c6468c0076c1c6f0fe855482d",
+      "symbols": [
+        {
+          "name": "create_trade",
+          "line": 10,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "lock_trade_listings",
+          "line": 52,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "process_trade",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "compare_values",
+          "line": 171,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/services/uploads.py",
+      "lines": 74,
+      "sha256": "55cbf13022f493b5127137e91e8b62dc993d7bcb9c1867a85ee764ad9018776a",
+      "symbols": [
+        {
+          "name": "save_image",
+          "line": 13,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "save_listing_image",
+          "line": 70,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "save_avatar_image",
+          "line": 73,
+          "kind": "AsyncFunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "app/static/account.css",
+      "lines": 11,
+      "sha256": "d3baa0d58c054262aa83e029dd2a7e9be606ccf7e6efbbbc0e4ca33aa021b881",
+      "symbols": []
+    },
+    {
+      "path": "app/static/account.js",
+      "lines": 141,
+      "sha256": "5e1fa53c24a4bb5c4bae70c5337123aa00a690781eb29cf6af7fbca08816b8e3",
+      "symbols": [
+        {
+          "name": "errorMessage",
+          "line": 40,
+          "kind": "function"
+        },
+        {
+          "name": "layout",
+          "line": 46,
+          "kind": "function"
+        },
+        {
+          "name": "notice",
+          "line": 49,
+          "kind": "function"
+        },
+        {
+          "name": "view",
+          "line": 52,
+          "kind": "function"
+        },
+        {
+          "name": "afterRender",
+          "line": 70,
+          "kind": "function"
+        },
+        {
+          "name": "verificationPanel",
+          "line": 76,
+          "kind": "function"
+        },
+        {
+          "name": "refreshVerification",
+          "line": 80,
+          "kind": "function"
+        }
+      ]
+    },
+    {
+      "path": "app/static/assistant.css",
+      "lines": 61,
+      "sha256": "fe4cec1a86086f8a3adcf467343a775bffbfb0966588651015b9a23d3cc2f5cc",
+      "symbols": []
+    },
+    {
+      "path": "app/static/assistant.js",
+      "lines": 181,
+      "sha256": "e02a54cec6b54908dcd5069154b3225f9dbc83a7b6fca4e1a65e61db073ca911",
+      "symbols": [
+        {
+          "name": "close",
+          "line": 47,
+          "kind": "function"
+        },
+        {
+          "name": "card",
+          "line": 51,
+          "kind": "function"
+        },
+        {
+          "name": "render",
+          "line": 66,
+          "kind": "function"
+        },
+        {
+          "name": "status",
+          "line": 127,
+          "kind": "function"
+        },
+        {
+          "name": "submit",
+          "line": 133,
+          "kind": "function"
+        }
+      ]
+    },
+    {
+      "path": "app/static/chat.css",
+      "lines": 20,
+      "sha256": "c2b37635f83192a9cfbf114c62554fd46fb4d560f95cc209cba024270c2213e8",
+      "symbols": []
+    },
+    {
+      "path": "app/static/chat.js",
+      "lines": 150,
+      "sha256": "fda2d55f519c528a562b20c64e9e9ec583ed39462d874229f7426c2814b18d96",
+      "symbols": [
+        {
+          "name": "sync",
+          "line": 21,
+          "kind": "function"
+        },
+        {
+          "name": "markup",
+          "line": 25,
+          "kind": "function"
+        },
+        {
+          "name": "badges",
+          "line": 28,
+          "kind": "function"
+        },
+        {
+          "name": "unread",
+          "line": 38,
+          "kind": "function"
+        },
+        {
+          "name": "current",
+          "line": 44,
+          "kind": "function"
+        },
+        {
+          "name": "draw",
+          "line": 45,
+          "kind": "function"
+        },
+        {
+          "name": "markRead",
+          "line": 58,
+          "kind": "function"
+        },
+        {
+          "name": "poll",
+          "line": 69,
+          "kind": "function"
+        },
+        {
+          "name": "mount",
+          "line": 95,
+          "kind": "function"
+        }
+      ]
+    },
+    {
+      "path": "app/static/i18n.js",
+      "lines": 13,
+      "sha256": "65b50b2a2ec71746bf03fadd0c9b6a3cd39430667356bd9eec2de7a747bab443",
+      "symbols": []
+    },
+    {
+      "path": "app/static/index.html",
+      "lines": 67,
+      "sha256": "4a6221c775a98b42ece889cb9b441eccf26b91728687b5fa0ef335432c03fd53",
+      "symbols": []
+    },
+    {
+      "path": "app/static/reports.js",
+      "lines": 6,
+      "sha256": "21989aac98866bba95303f895ce10472f0c1c7e174460122d8507f56f71b3947",
+      "symbols": []
+    },
+    {
+      "path": "app/static/reviews.css",
+      "lines": 28,
+      "sha256": "0417b5c7af9f75df8381754b33902d333f1b353e5ed539f3e471ad52abe5ba33",
+      "symbols": []
+    },
+    {
+      "path": "app/static/reviews.js",
+      "lines": 74,
+      "sha256": "3cdce1e40377df374ddd6090518ec3690a0ccf7148acf7d5f4fff935e26c4b68",
+      "symbols": [
+        {
+          "name": "sync",
+          "line": 21,
+          "kind": "function"
+        },
+        {
+          "name": "tradePanel",
+          "line": 22,
+          "kind": "function"
+        },
+        {
+          "name": "profilePanel",
+          "line": 23,
+          "kind": "function"
+        },
+        {
+          "name": "card",
+          "line": 24,
+          "kind": "function"
+        },
+        {
+          "name": "form",
+          "line": 25,
+          "kind": "function"
+        },
+        {
+          "name": "mount",
+          "line": 29,
+          "kind": "function"
+        }
+      ]
+    },
+    {
+      "path": "app/static/style.css",
+      "lines": 1785,
+      "sha256": "adb3759323e1d9b03d9efddae972cc74c60569f0845536ac5ff6830d734e8988",
+      "symbols": []
+    },
+    {
+      "path": "app/static/workspace.css",
+      "lines": 594,
+      "sha256": "fc738673ebd8bc18d354a4b27ec38afd66f689957bdcb4fc5e8247d71183c639",
+      "symbols": []
+    },
+    {
+      "path": "app/static/workspace.js",
+      "lines": 677,
+      "sha256": "5da3263f8bbd6bd599f706274e6296f727aa2dbe356a43f68b97dbd3844ccf5c",
+      "symbols": [
+        {
+          "name": "toast",
+          "line": 33,
+          "kind": "function"
+        },
+        {
+          "name": "api",
+          "line": 40,
+          "kind": "function"
+        },
+        {
+          "name": "errorText",
+          "line": 55,
+          "kind": "function"
+        },
+        {
+          "name": "go",
+          "line": 65,
+          "kind": "function"
+        },
+        {
+          "name": "route",
+          "line": 71,
+          "kind": "function"
+        },
+        {
+          "name": "confirmAction",
+          "line": 77,
+          "kind": "function"
+        },
+        {
+          "name": "toggleTheme",
+          "line": 88,
+          "kind": "function"
+        },
+        {
+          "name": "themeControls",
+          "line": 105,
+          "kind": "function"
+        },
+        {
+          "name": "shell",
+          "line": 112,
+          "kind": "function"
+        },
+        {
+          "name": "heading",
+          "line": 125,
+          "kind": "function"
+        },
+        {
+          "name": "empty",
+          "line": 129,
+          "kind": "function"
+        },
+        {
+          "name": "accountLayout",
+          "line": 133,
+          "kind": "function"
+        },
+        {
+          "name": "loginGate",
+          "line": 139,
+          "kind": "function"
+        },
+        {
+          "name": "categoryTabs",
+          "line": 144,
+          "kind": "function"
+        },
+        {
+          "name": "card",
+          "line": 148,
+          "kind": "function"
+        },
+        {
+          "name": "pagination",
+          "line": 154,
+          "kind": "function"
+        },
+        {
+          "name": "howSection",
+          "line": 158,
+          "kind": "function"
+        },
+        {
+          "name": "homeView",
+          "line": 162,
+          "kind": "function"
+        },
+        {
+          "name": "field",
+          "line": 171,
+          "kind": "function"
+        },
+        {
+          "name": "selectField",
+          "line": 175,
+          "kind": "function"
+        },
+        {
+          "name": "catalogView",
+          "line": 182,
+          "kind": "function"
+        },
+        {
+          "name": "getListing",
+          "line": 195,
+          "kind": "function"
+        },
+        {
+          "name": "listingView",
+          "line": 201,
+          "kind": "function"
+        },
+        {
+          "name": "authView",
+          "line": 215,
+          "kind": "function"
+        },
+        {
+          "name": "dashboardView",
+          "line": 219,
+          "kind": "function"
+        },
+        {
+          "name": "myListingsView",
+          "line": 224,
+          "kind": "function"
+        },
+        {
+          "name": "tabs",
+          "line": 230,
+          "kind": "function"
+        },
+        {
+          "name": "favoritesView",
+          "line": 234,
+          "kind": "function"
+        },
+        {
+          "name": "profileView",
+          "line": 243,
+          "kind": "function"
+        },
+        {
+          "name": "settingsView",
+          "line": 248,
+          "kind": "function"
+        },
+        {
+          "name": "preferenceRow",
+          "line": 252,
+          "kind": "function"
+        },
+        {
+          "name": "readPreferences",
+          "line": 258,
+          "kind": "function"
+        },
+        {
+          "name": "editorDetails",
+          "line": 268,
+          "kind": "function"
+        },
+        {
+          "name": "editorView",
+          "line": 281,
+          "kind": "function"
+        },
+        {
+          "name": "refreshEditorCategory",
+          "line": 294,
+          "kind": "function"
+        },
+        {
+          "name": "submitListing",
+          "line": 303,
+          "kind": "function"
+        },
+        {
+          "name": "tradeItems",
+          "line": 332,
+          "kind": "function"
+        },
+        {
+          "name": "tradeButtons",
+          "line": 337,
+          "kind": "function"
+        },
+        {
+          "name": "tradesView",
+          "line": 344,
+          "kind": "function"
+        },
+        {
+          "name": "miniItem",
+          "line": 357,
+          "kind": "function"
+        },
+        {
+          "name": "tradeView",
+          "line": 361,
+          "kind": "function"
+        },
+        {
+          "name": "comparisonPanel",
+          "line": 368,
+          "kind": "function"
+        },
+        {
+          "name": "offerView",
+          "line": 372,
+          "kind": "function"
+        },
+        {
+          "name": "notificationsView",
+          "line": 383,
+          "kind": "function"
+        },
+        {
+          "name": "matchesView",
+          "line": 389,
+          "kind": "function"
+        },
+        {
+          "name": "table",
+          "line": 397,
+          "kind": "function"
+        },
+        {
+          "name": "adminView",
+          "line": 401,
+          "kind": "function"
+        },
+        {
+          "name": "refreshCategories",
+          "line": 430,
+          "kind": "function"
+        },
+        {
+          "name": "categoryDialog",
+          "line": 434,
+          "kind": "function"
+        },
+        {
+          "name": "updateUnread",
+          "line": 445,
+          "kind": "function"
+        },
+        {
+          "name": "protectedView",
+          "line": 451,
+          "kind": "function"
+        },
+        {
+          "name": "render",
+          "line": 453,
+          "kind": "function"
+        },
+        {
+          "name": "changeLanguage",
+          "line": 504,
+          "kind": "function"
+        },
+        {
+          "name": "renderNewPhotos",
+          "line": 530,
+          "kind": "function"
+        },
+        {
+          "name": "toggleSaved",
+          "line": 537,
+          "kind": "function"
+        },
+        {
+          "name": "initialize",
+          "line": 667,
+          "kind": "function"
+        }
+      ]
+    },
+    {
+      "path": "tests/check_frontend.py",
+      "lines": 3,
+      "sha256": "1f94c8eb2d56adebe5b26f33b8cc9161b8d9c14162b692b6085298f5d555a2fe",
+      "symbols": []
+    },
+    {
+      "path": "tests/check_full_frontend.py",
+      "lines": 459,
+      "sha256": "ccb06cfb2d13820ec6c4f5a733a65d8954b7a4c1fa31be8f7bbbeeab6fecc65b",
+      "symbols": [
+        {
+          "name": "MockAPI",
+          "line": 25,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ready",
+          "line": 228,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "visit",
+          "line": 233,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 26,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "respond",
+          "line": 48,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handle",
+          "line": 70,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "page",
+          "line": 225,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/check_reports_frontend.py",
+      "lines": 41,
+      "sha256": "bcb5b4d88d4e2244a9e7fb3a16635493b4bbd165dc907bc998ba86eb0269ce95",
+      "symbols": []
+    },
+    {
+      "path": "tests/test_account.py",
+      "lines": 48,
+      "sha256": "8ffe3ecedcf25716101c827f1128976a35647c6a03ce3d86a74bd69e451a4112",
+      "symbols": [
+        {
+          "name": "AccountEmailTests",
+          "line": 12,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "test_local_mail_is_private_and_contains_a_fragment_link",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_smtp_uses_tls_and_delivery_errors_hide_secrets",
+          "line": 24,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_email_request_cooldown_and_limit",
+          "line": 37,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_assistant.py",
+      "lines": 60,
+      "sha256": "8c483b0cb53cfeb5d73a4338e72a7b273641bbc10d3dbebef69123382d64ff5b",
+      "symbols": [
+        {
+          "name": "AssistantProviderTests",
+          "line": 9,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "test_provider_errors_are_sanitized",
+          "line": 10,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_timeout_and_valid_provider_request",
+          "line": 23,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_unavailable_model_has_specific_error",
+          "line": 39,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_chat_limit_and_slot_release",
+          "line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "timeout",
+          "line": 24,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "success",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_backend.py",
+      "lines": 662,
+      "sha256": "8498ee715be273a4722d62401be2ec4997e7f801f1d5b5c65a3993786ab2a797",
+      "symbols": [
+        {
+          "name": "public_snapshot",
+          "line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "BackendTests",
+          "line": 63,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "setUpClass",
+          "line": 65,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "cleanup_schema",
+          "line": 89,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 100,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "request",
+          "line": 146,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "make_listing",
+          "line": 153,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "offer",
+          "line": 167,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_private_trade_chat_permissions_and_unread",
+          "line": 172,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_trade_chat_cursor_history_and_read_boundary",
+          "line": 207,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_reviews_require_completed_exchange_and_participation",
+          "line": 221,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_reviews_pagination_averages_and_blocked_accounts",
+          "line": 257,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_listing_reports",
+          "line": 277,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_auth_and_profiles",
+          "line": 295,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_category_management",
+          "line": 332,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_browsing_similar_and_moderation",
+          "line": 349,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_trade_favorites_notifications_and_matching",
+          "line": 387,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_uploads_and_file_cleanup",
+          "line": 429,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_simultaneous_acceptance_and_confirmations",
+          "line": 455,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_assistant_permissions_and_read_only_tools",
+          "line": 520,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_assistant_chat_flow_and_configuration",
+          "line": 549,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_email_verification_link_is_private_and_one_use",
+          "line": 582,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_password_reset_changes_password_and_invalidates_sessions",
+          "line": 601,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_account_links_expiry_resend_and_email_change",
+          "line": 625,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_blocked_account_cannot_reset_or_verify",
+          "line": 647,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_db",
+          "line": 113,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "accept",
+          "line": 473,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "confirm",
+          "line": 499,
+          "kind": "FunctionDef"
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "name": "alembic",
+      "version": "1.20.1",
+      "requires": [
+        "SQLAlchemy>=2.0",
+        "Mako",
+        "typing-extensions>=4.12",
+        "tomli; python_version < \"3.11\"",
+        "tzdata; extra == \"tz\""
+      ]
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "requires": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "requires": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "requires": [
+        "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+        "idna>=2.8",
+        "typing_extensions>=4.16.0; python_version < \"3.15\"",
+        "trio>=0.32.0; extra == \"trio\""
+      ]
+    },
+    {
+      "name": "argon2-cffi",
+      "version": "25.1.0",
+      "requires": [
+        "argon2-cffi-bindings"
+      ]
+    },
+    {
+      "name": "argon2-cffi-bindings",
+      "version": "26.2.0",
+      "requires": [
+        "cffi>=1.0.1; python_version < \"3.14\"",
+        "cffi>=2; python_version >= \"3.14\" and python_version < \"3.15\"",
+        "cffi>=2.1.1; python_version >= \"3.15\""
+      ]
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "requires": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "requires": [
+        "pycparser; implementation_name != \"PyPy\""
+      ]
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "requires": []
+    },
+    {
+      "name": "dnspython",
+      "version": "2.9.2",
+      "requires": [
+        "black>=26.5 ; extra == 'dev'",
+        "coverage>=7.15 ; extra == 'dev'",
+        "hypercorn>=0.18.0 ; extra == 'dev'",
+        "pyright>=1.1.411 ; extra == 'dev'",
+        "pytest>=9.1 ; extra == 'dev'",
+        "pytest-cov>=7.1 ; extra == 'dev'",
+        "quart-trio>=0.12.0 ; extra == 'dev'",
+        "ruff>=0.16.0 ; extra == 'dev'",
+        "sphinx>=9.1.0 ; python_full_version >= '3.12' and extra == 'dev'",
+        "sphinx-rtd-theme>=3.1.0 ; python_full_version >= '3.12' and extra == 'dev'",
+        "trustme>=1.2.1 ; extra == 'dev'",
+        "ty>=0.0.85 ; extra == 'dev'",
+        "cryptography>=50 ; extra == 'dnssec'",
+        "httpcore2>=2.13 ; extra == 'doh'",
+        "httpx2>=2.13 ; extra == 'doh'",
+        "h2>=4.4 ; extra == 'doh'",
+        "aioquic>=1.3.0 ; extra == 'doq'",
+        "idna>=3.20 ; extra == 'idna'",
+        "trio>=0.34 ; extra == 'trio'",
+        "wmi>=1.5.1 ; sys_platform == 'win32' and extra == 'wmi'"
+      ]
+    },
+    {
+      "name": "email-validator",
+      "version": "2.4.0",
+      "requires": [
+        "dnspython>=2.0.0",
+        "idna>=2.0.0"
+      ]
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "requires": [
+        "starlette>=1.6.0",
+        "anyio>=4.1.0",
+        "pydantic>=2.9.0",
+        "typing-extensions>=4.8.0",
+        "typing-inspection>=0.4.2",
+        "annotated-doc>=0.0.2",
+        "opentelemetry-api>=1.44.0",
+        "opentelemetry-sdk>=1.44.0; extra == \"opentelemetry\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"opentelemetry\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+        "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+        "fastar>=0.9.0; extra == \"standard\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"standard\"",
+        "httpx2>=2.0.0; extra == \"standard\"",
+        "jinja2>=3.1.5; extra == \"standard\"",
+        "python-multipart>=0.0.18; extra == \"standard\"",
+        "email-validator>=2.0.0; extra == \"standard\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+        "pydantic-settings>=2.0.0; extra == \"standard\"",
+        "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == \"standard-no-fastapi-cloud-cli\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "httpx2>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "jinja2>=3.1.5; extra == \"standard-no-fastapi-cloud-cli\"",
+        "python-multipart>=0.0.18; extra == \"standard-no-fastapi-cloud-cli\"",
+        "email-validator>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "pydantic-settings>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "pydantic-extra-types>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"all\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"all\"",
+        "fastapi-cli[standard]>=0.0.32; extra == \"all\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"all\"",
+        "httpx2>=2.0.0; extra == \"all\"",
+        "jinja2>=3.1.5; extra == \"all\"",
+        "python-multipart>=0.0.18; extra == \"all\"",
+        "itsdangerous>=1.1.0; extra == \"all\"",
+        "pyyaml>=5.3.1; extra == \"all\"",
+        "email-validator>=2.0.0; extra == \"all\"",
+        "uvicorn[standard]>=0.12.0; extra == \"all\"",
+        "pydantic-settings>=2.0.0; extra == \"all\"",
+        "pydantic-extra-types>=2.0.0; extra == \"all\""
+      ]
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.6",
+      "requires": [
+        "Sphinx; extra == \"docs\"",
+        "furo; extra == \"docs\"",
+        "objgraph; extra == \"test\"",
+        "psutil; extra == \"test\"",
+        "setuptools; extra == \"test\""
+      ]
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "requires": []
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "requires": [
+        "certifi",
+        "h11>=0.16",
+        "anyio<5.0,>=4.0; extra == 'asyncio'",
+        "h2<5,>=3; extra == 'http2'",
+        "socksio==1.*; extra == 'socks'",
+        "trio<1.0,>=0.22.0; extra == 'trio'"
+      ]
+    },
+    {
+      "name": "httptools",
+      "version": "0.9.0",
+      "requires": []
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "requires": [
+        "anyio",
+        "certifi",
+        "httpcore==1.*",
+        "idna",
+        "brotli; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+        "brotlicffi; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+        "click==8.*; extra == 'cli'",
+        "pygments==2.*; extra == 'cli'",
+        "rich<14,>=10; extra == 'cli'",
+        "h2<5,>=3; extra == 'http2'",
+        "socksio==1.*; extra == 'socks'",
+        "zstandard>=0.18.0; extra == 'zstd'"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "requires": [
+        "ruff >= 0.16.0 ; extra == \"all\"",
+        "mypy >= 1.11.2 ; extra == \"all\"",
+        "ty >= 0.0.37 ; extra == \"all\"",
+        "pytest >= 8.3.2 ; extra == \"all\"",
+        "hypothesis >= 6.141.1 ; extra == \"all\"",
+        "coverage >= 7.10.0 ; extra == \"all\""
+      ]
+    },
+    {
+      "name": "Mako",
+      "version": "1.4.3",
+      "requires": [
+        "MarkupSafe>=2.0",
+        "pytest; extra == \"testing\"",
+        "Babel; extra == \"babel\"",
+        "lingua>=4.16; extra == \"lingua\""
+      ]
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "requires": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "requires": [
+        "typing-extensions>=4.5.0"
+      ]
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "requires": [
+        "furo; extra == \"docs\"",
+        "olefile; extra == \"docs\"",
+        "sphinx>=8.2; extra == \"docs\"",
+        "sphinx-autobuild; extra == \"docs\"",
+        "sphinx-copybutton; extra == \"docs\"",
+        "sphinx-inline-tabs; extra == \"docs\"",
+        "sphinxext-opengraph; extra == \"docs\"",
+        "olefile; extra == \"fpx\"",
+        "olefile; extra == \"mic\"",
+        "arro3-compute; extra == \"test-arrow\"",
+        "arro3-core; extra == \"test-arrow\"",
+        "nanoarrow; extra == \"test-arrow\"",
+        "pyarrow; extra == \"test-arrow\"",
+        "coverage>=7.4.2; extra == \"tests\"",
+        "defusedxml; extra == \"tests\"",
+        "markdown2; extra == \"tests\"",
+        "olefile; extra == \"tests\"",
+        "packaging; extra == \"tests\"",
+        "psutil; (sys_platform == \"linux\" or sys_platform == \"darwin\") and extra == \"tests\"",
+        "pytest; extra == \"tests\"",
+        "pytest-cov; extra == \"tests\"",
+        "pytest-timeout; extra == \"tests\"",
+        "pytest-xdist; extra == \"tests\"",
+        "setuptools; extra == \"tests\"",
+        "trove-classifiers>=2024.10.12; extra == \"tests\"",
+        "defusedxml; extra == \"xmp\""
+      ]
+    },
+    {
+      "name": "pip",
+      "version": "26.2.1",
+      "requires": []
+    },
+    {
+      "name": "playwright",
+      "version": "1.65.2",
+      "requires": [
+        "greenlet<4.0.0,>=3.1.1"
+      ]
+    },
+    {
+      "name": "psycopg",
+      "version": "3.3.9",
+      "requires": [
+        "typing-extensions>=4.6; python_version < \"3.13\"",
+        "tzdata; sys_platform == \"win32\"",
+        "psycopg-c==3.3.9; implementation_name != \"pypy\" and extra == \"c\"",
+        "psycopg-binary==3.3.9; implementation_name != \"pypy\" and extra == \"binary\"",
+        "psycopg-pool; extra == \"pool\"",
+        "anyio>=4.0; extra == \"test\"",
+        "mypy>=2.1.0; implementation_name != \"pypy\" and extra == \"test\"",
+        "pproxy>=2.7; extra == \"test\"",
+        "pytest>=6.2.5; extra == \"test\"",
+        "pytest-cov>=3.0; extra == \"test\"",
+        "pytest-randomly>=3.5; extra == \"test\"",
+        "ast-comments>=1.1.2; extra == \"dev\"",
+        "black>=26.1.0; extra == \"dev\"",
+        "codespell>=2.2; extra == \"dev\"",
+        "cython-lint>=0.21; extra == \"dev\"",
+        "dnspython>=2.1; extra == \"dev\"",
+        "flake8>=4.0; extra == \"dev\"",
+        "isort[colors]>=6.0; extra == \"dev\"",
+        "isort-psycopg>=0.0.3; extra == \"dev\"",
+        "mypy>=2.1.0; extra == \"dev\"",
+        "pre-commit>=4.0.1; extra == \"dev\"",
+        "types-setuptools>=57.4; extra == \"dev\"",
+        "types-shapely>=2.0; extra == \"dev\"",
+        "wheel>=0.37; extra == \"dev\"",
+        "Sphinx>=9.1; extra == \"docs\"",
+        "furo==2025.12.19; extra == \"docs\"",
+        "sphinx-autobuild>=2025.8.25; extra == \"docs\"",
+        "sphinx-autodoc-typehints>=3.10.2; extra == \"docs\""
+      ]
+    },
+    {
+      "name": "psycopg-binary",
+      "version": "3.3.9",
+      "requires": []
+    },
+    {
+      "name": "pwdlib",
+      "version": "0.4.2",
+      "requires": [
+        "argon2-cffi>=23.1.0; extra == 'argon2'",
+        "bcrypt>=4.1.2; extra == 'bcrypt'"
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "requires": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "requires": [
+        "annotated-types>=0.6.0",
+        "pydantic-core==2.50.5",
+        "typing-extensions>=4.16.0",
+        "typing-inspection>=0.4.4",
+        "email-validator>=2.0.0; extra == 'email'",
+        "tzdata; (platform_system == 'Windows') and extra == 'timezone'"
+      ]
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.16.3",
+      "requires": [
+        "pydantic>=2.7.0",
+        "python-dotenv>=1.2.2",
+        "typing-extensions>=4.0.0",
+        "typing-inspection>=0.4.0",
+        "boto3>=1.35.0; extra == 'aws-secrets-manager'",
+        "boto3>=1.35.0; extra == 'aws-systems-manager'",
+        "azure-identity>=1.16.0; extra == 'azure-key-vault'",
+        "azure-keyvault-secrets>=4.8.0; extra == 'azure-key-vault'",
+        "google-cloud-secret-manager>=2.23.1; extra == 'gcp-secret-manager'",
+        "pyyaml>=6.0.1; extra == 'yaml'"
+      ]
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "requires": [
+        "typing-extensions>=4.16.0"
+      ]
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "requires": [
+        "typing_extensions>=4.0; python_version < \"3.11\"",
+        "cryptography>=3.4.0; extra == \"crypto\""
+      ]
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "requires": [
+        "click>=5.0; extra == \"cli\""
+      ]
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "requires": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "requires": []
+    },
+    {
+      "name": "SQLAlchemy",
+      "version": "2.1.9",
+      "requires": [
+        "typing-extensions>=4.6.0",
+        "greenlet>=1; extra == \"asyncio\"",
+        "mypy>=2.4; extra == \"mypy\"",
+        "types-greenlet>=2; extra == \"mypy\"",
+        "pyodbc; extra == \"mssql\"",
+        "pymssql; extra == \"mssql-pymssql\"",
+        "pyodbc; extra == \"mssql-pyodbc\"",
+        "mssql-python>=1.9.0; extra == \"mssql-python\"",
+        "mysqlclient>=1.4.0; extra == \"mysql\"",
+        "mysql-connector-python; extra == \"mysql-connector\"",
+        "mariadb!=1.1.10,!=1.1.2,!=1.1.5,>=1.0.1; extra == \"mariadb-connector\"",
+        "oracledb>=2.0.1; extra == \"oracle\"",
+        "cx_oracle>=8; extra == \"oracle-cxoracle\"",
+        "oracledb>=2.0.1; extra == \"oracle-oracledb\"",
+        "psycopg!=3.1.15,>=3.0.7; extra == \"postgresql\"",
+        "pg8000>=1.29.3; extra == \"postgresql-pg8000\"",
+        "sqlalchemy[asyncio]; extra == \"postgresql-asyncpg\"",
+        "asyncpg; extra == \"postgresql-asyncpg\"",
+        "psycopg2-binary; extra == \"postgresql-psycopg2binary\"",
+        "psycopg2cffi; extra == \"postgresql-psycopg2cffi\"",
+        "psycopg!=3.1.15,>=3.0.7; extra == \"postgresql-psycopg\"",
+        "psycopg[binary]!=3.1.15,>=3.0.7; extra == \"postgresql-psycopgbinary\"",
+        "pymysql; extra == \"pymysql\"",
+        "cymysql; extra == \"cymysql\"",
+        "sqlalchemy[asyncio]; extra == \"aiomysql\"",
+        "aiomysql; extra == \"aiomysql\"",
+        "sqlalchemy[asyncio]; extra == \"aioodbc\"",
+        "aioodbc; extra == \"aioodbc\"",
+        "sqlalchemy[asyncio]; extra == \"asyncmy\"",
+        "asyncmy>=0.2.12; extra == \"asyncmy\"",
+        "sqlalchemy[asyncio]; extra == \"aiosqlite\"",
+        "aiosqlite; extra == \"aiosqlite\"",
+        "sqlcipher3_binary; extra == \"sqlcipher\""
+      ]
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "requires": [
+        "anyio<5,>=4.0.0",
+        "typing-extensions>=4.10.0; python_version < '3.13'",
+        "httpx2>=2.0.0; extra == 'full'",
+        "httpx<0.29.0,>=0.27.0; extra == 'full'",
+        "itsdangerous; extra == 'full'",
+        "jinja2; extra == 'full'",
+        "opentelemetry-api; extra == 'full'",
+        "python-multipart>=0.0.18; extra == 'full'",
+        "pyyaml; extra == 'full'"
+      ]
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "requires": [
+        "typing-extensions>=4.15.0"
+      ]
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "requires": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "requires": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "requires": [
+        "click>=7.0",
+        "h11>=0.8",
+        "typing-extensions>=4.0; python_version < '3.11'",
+        "httptools>=0.8.0; extra == 'standard'",
+        "python-dotenv>=0.13; extra == 'standard'",
+        "pyyaml>=5.1; extra == 'standard'",
+        "uvloop>=0.15.1; (sys_platform != 'win32' and (sys_platform != 'cygwin' and platform_python_implementation != 'PyPy')) and extra == 'standard'",
+        "watchfiles>=0.20; extra == 'standard'",
+        "websockets>=13.0; extra == 'standard'"
+      ]
+    },
+    {
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "requires": [
+        "anyio>=3.0.0"
+      ]
+    },
+    {
+      "name": "websockets",
+      "version": "17.4",
+      "requires": []
+    }
+  ],
+  "database": {
+    "version": "18.7",
+    "head": [
+      "55409bfb527f"
+    ],
+    "tables": {
+      "users": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".users_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "username",
+            "type": "VARCHAR(50)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(255)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "password_hash",
+            "type": "VARCHAR(255)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "role",
+            "type": "VARCHAR(10)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "is_active",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "now()",
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "avatar_url",
+            "type": "VARCHAR(500)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "is_email_verified",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": "false",
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "token_version",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "0",
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "email_verification_token_hash",
+            "type": "VARCHAR(64)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "email_verification_expires_at",
+            "type": "TIMESTAMP",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "password_reset_token_hash",
+            "type": "VARCHAR(64)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "password_reset_expires_at",
+            "type": "TIMESTAMP",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "users_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [],
+        "unique": [
+          {
+            "column_names": [
+              "email"
+            ],
+            "name": "users_email_key",
+            "comment": null,
+            "dialect_options": {
+              "postgresql_include": [],
+              "postgresql_nulls_not_distinct": false
+            }
+          },
+          {
+            "column_names": [
+              "username"
+            ],
+            "name": "users_username_key",
+            "comment": null,
+            "dialect_options": {
+              "postgresql_include": [],
+              "postgresql_nulls_not_distinct": false
+            }
+          }
+        ],
+        "checks": [],
+        "indexes": [
+          {
+            "name": "users_email_key",
+            "unique": true,
+            "column_names": [
+              "email"
+            ],
+            "duplicates_constraint": "users_email_key",
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "users_username_key",
+            "unique": true,
+            "column_names": [
+              "username"
+            ],
+            "duplicates_constraint": "users_username_key",
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "alembic_version": {
+        "columns": [
+          {
+            "name": "version_num",
+            "type": "VARCHAR(32)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "version_num"
+          ],
+          "name": "alembic_version_pkc",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [],
+        "unique": [],
+        "checks": [],
+        "indexes": []
+      },
+      "categories": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".categories_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(100)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "slug",
+            "type": "VARCHAR(50)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "categories_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [],
+        "unique": [
+          {
+            "column_names": [
+              "name"
+            ],
+            "name": "categories_name_key",
+            "comment": null,
+            "dialect_options": {
+              "postgresql_include": [],
+              "postgresql_nulls_not_distinct": false
+            }
+          },
+          {
+            "column_names": [
+              "slug"
+            ],
+            "name": "categories_slug_key",
+            "comment": null,
+            "dialect_options": {
+              "postgresql_include": [],
+              "postgresql_nulls_not_distinct": false
+            }
+          }
+        ],
+        "checks": [],
+        "indexes": [
+          {
+            "name": "categories_name_key",
+            "unique": true,
+            "column_names": [
+              "name"
+            ],
+            "duplicates_constraint": "categories_name_key",
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "categories_slug_key",
+            "unique": true,
+            "column_names": [
+              "slug"
+            ],
+            "duplicates_constraint": "categories_slug_key",
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "subcategories": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".subcategories_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "category_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(100)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "subcategories_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "subcategories_category_id_fkey",
+            "constrained_columns": [
+              "category_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "categories",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          }
+        ],
+        "unique": [
+          {
+            "column_names": [
+              "category_id",
+              "name"
+            ],
+            "name": "subcategories_category_id_name_key",
+            "comment": null,
+            "dialect_options": {
+              "postgresql_include": [],
+              "postgresql_nulls_not_distinct": false
+            }
+          }
+        ],
+        "checks": [],
+        "indexes": [
+          {
+            "name": "ix_subcategories_category_id",
+            "unique": false,
+            "column_names": [
+              "category_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "subcategories_category_id_name_key",
+            "unique": true,
+            "column_names": [
+              "category_id",
+              "name"
+            ],
+            "duplicates_constraint": "subcategories_category_id_name_key",
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "listings": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".listings_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "owner_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "category_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "subcategory_id",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR(150)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "description",
+            "type": "TEXT",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "estimated_value",
+            "type": "NUMERIC(14, 2)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "city",
+            "type": "VARCHAR(100)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "condition",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(20)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "now()",
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "is_admin_paused",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": "false",
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "listings_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "listings_category_id_fkey",
+            "constrained_columns": [
+              "category_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "categories",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          },
+          {
+            "name": "listings_owner_id_fkey",
+            "constrained_columns": [
+              "owner_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "users",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          },
+          {
+            "name": "listings_subcategory_id_fkey",
+            "constrained_columns": [
+              "subcategory_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "subcategories",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          }
+        ],
+        "unique": [],
+        "checks": [
+          {
+            "name": "listings_estimated_value_check",
+            "sqltext": "estimated_value >= 0::numeric",
+            "comment": null
+          },
+          {
+            "name": "listings_status_check",
+            "sqltext": "status::text = ANY (ARRAY['available'::character varying, 'reserved'::character varying, 'paused'::character varying, 'traded'::character varying]::text[])",
+            "comment": null
+          }
+        ],
+        "indexes": [
+          {
+            "name": "ix_listings_category_id",
+            "unique": false,
+            "column_names": [
+              "category_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "ix_listings_city",
+            "unique": false,
+            "column_names": [
+              "city"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "ix_listings_owner_id",
+            "unique": false,
+            "column_names": [
+              "owner_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "ix_listings_status",
+            "unique": false,
+            "column_names": [
+              "status"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "ix_listings_subcategory_id",
+            "unique": false,
+            "column_names": [
+              "subcategory_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "favorites": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".favorites_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "user_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "listing_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "now()",
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "favorites_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "favorites_listing_id_fkey",
+            "constrained_columns": [
+              "listing_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "listings",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "CASCADE"
+            },
+            "comment": null
+          },
+          {
+            "name": "favorites_user_id_fkey",
+            "constrained_columns": [
+              "user_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "users",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "CASCADE"
+            },
+            "comment": null
+          }
+        ],
+        "unique": [
+          {
+            "column_names": [
+              "user_id",
+              "listing_id"
+            ],
+            "name": "favorites_user_id_listing_id_key",
+            "comment": null,
+            "dialect_options": {
+              "postgresql_include": [],
+              "postgresql_nulls_not_distinct": false
+            }
+          }
+        ],
+        "checks": [],
+        "indexes": [
+          {
+            "name": "favorites_user_id_listing_id_key",
+            "unique": true,
+            "column_names": [
+              "user_id",
+              "listing_id"
+            ],
+            "duplicates_constraint": "favorites_user_id_listing_id_key",
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "ix_favorites_listing_id",
+            "unique": false,
+            "column_names": [
+              "listing_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "ix_favorites_user_id",
+            "unique": false,
+            "column_names": [
+              "user_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "listing_images": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".listing_images_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "listing_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "image_url",
+            "type": "VARCHAR(500)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "listing_images_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "listing_images_listing_id_fkey",
+            "constrained_columns": [
+              "listing_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "listings",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "CASCADE"
+            },
+            "comment": null
+          }
+        ],
+        "unique": [],
+        "checks": [],
+        "indexes": [
+          {
+            "name": "ix_listing_images_listing_id",
+            "unique": false,
+            "column_names": [
+              "listing_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "listing_preferences": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".listing_preferences_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "listing_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "category_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "subcategory_id",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "condition",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "listing_preferences_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "listing_preferences_category_id_fkey",
+            "constrained_columns": [
+              "category_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "categories",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          },
+          {
+            "name": "listing_preferences_listing_id_fkey",
+            "constrained_columns": [
+              "listing_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "listings",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "CASCADE"
+            },
+            "comment": null
+          },
+          {
+            "name": "listing_preferences_subcategory_id_fkey",
+            "constrained_columns": [
+              "subcategory_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "subcategories",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          }
+        ],
+        "unique": [],
+        "checks": [],
+        "indexes": [
+          {
+            "name": "ix_listing_preferences_listing_id",
+            "unique": false,
+            "column_names": [
+              "listing_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "product_details": {
+        "columns": [
+          {
+            "name": "listing_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "brand",
+            "type": "VARCHAR(100)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "model",
+            "type": "VARCHAR(100)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "listing_id"
+          ],
+          "name": "product_details_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "product_details_listing_id_fkey",
+            "constrained_columns": [
+              "listing_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "listings",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "CASCADE"
+            },
+            "comment": null
+          }
+        ],
+        "unique": [],
+        "checks": [],
+        "indexes": []
+      },
+      "property_details": {
+        "columns": [
+          {
+            "name": "listing_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "area",
+            "type": "NUMERIC(12, 2)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "rooms",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "bathrooms",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "floor",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "total_floors",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "renovation",
+            "type": "VARCHAR(100)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "listing_id"
+          ],
+          "name": "property_details_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "property_details_listing_id_fkey",
+            "constrained_columns": [
+              "listing_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "listings",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "CASCADE"
+            },
+            "comment": null
+          }
+        ],
+        "unique": [],
+        "checks": [
+          {
+            "name": "property_details_area_check",
+            "sqltext": "area > 0::numeric",
+            "comment": null
+          },
+          {
+            "name": "property_details_bathrooms_check",
+            "sqltext": "bathrooms IS NULL OR bathrooms >= 0",
+            "comment": null
+          },
+          {
+            "name": "property_details_check",
+            "sqltext": "floor IS NULL OR total_floors IS NULL OR floor <= total_floors",
+            "comment": null
+          },
+          {
+            "name": "property_details_rooms_check",
+            "sqltext": "rooms IS NULL OR rooms >= 0",
+            "comment": null
+          },
+          {
+            "name": "property_details_total_floors_check",
+            "sqltext": "total_floors IS NULL OR total_floors > 0",
+            "comment": null
+          }
+        ],
+        "indexes": []
+      },
+      "trades": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".trades_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "sender_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "receiver_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "offered_listing_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "requested_listing_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "comment",
+            "type": "TEXT",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(20)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "sender_confirmed",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "receiver_confirmed",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "now()",
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "completed_at",
+            "type": "TIMESTAMP",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "trades_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "trades_offered_listing_id_fkey",
+            "constrained_columns": [
+              "offered_listing_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "listings",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          },
+          {
+            "name": "trades_receiver_id_fkey",
+            "constrained_columns": [
+              "receiver_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "users",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          },
+          {
+            "name": "trades_requested_listing_id_fkey",
+            "constrained_columns": [
+              "requested_listing_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "listings",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          },
+          {
+            "name": "trades_sender_id_fkey",
+            "constrained_columns": [
+              "sender_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "users",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          }
+        ],
+        "unique": [],
+        "checks": [
+          {
+            "name": "trades_check",
+            "sqltext": "offered_listing_id <> requested_listing_id",
+            "comment": null
+          },
+          {
+            "name": "trades_check1",
+            "sqltext": "sender_id <> receiver_id",
+            "comment": null
+          },
+          {
+            "name": "trades_status_check",
+            "sqltext": "status::text = ANY (ARRAY['pending'::character varying, 'accepted'::character varying, 'rejected'::character varying, 'cancelled'::character varying, 'completed'::character varying]::text[])",
+            "comment": null
+          }
+        ],
+        "indexes": [
+          {
+            "name": "ix_trades_offered_listing_id",
+            "unique": false,
+            "column_names": [
+              "offered_listing_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "ix_trades_receiver_id",
+            "unique": false,
+            "column_names": [
+              "receiver_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "ix_trades_requested_listing_id",
+            "unique": false,
+            "column_names": [
+              "requested_listing_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "ix_trades_sender_id",
+            "unique": false,
+            "column_names": [
+              "sender_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "ix_trades_status",
+            "unique": false,
+            "column_names": [
+              "status"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "vehicle_details": {
+        "columns": [
+          {
+            "name": "listing_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "brand",
+            "type": "VARCHAR(100)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "model",
+            "type": "VARCHAR(100)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "year",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "mileage",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "color",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "fuel_type",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "transmission",
+            "type": "VARCHAR(50)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "engine_volume",
+            "type": "NUMERIC(5, 2)",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "listing_id"
+          ],
+          "name": "vehicle_details_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "vehicle_details_listing_id_fkey",
+            "constrained_columns": [
+              "listing_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "listings",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "CASCADE"
+            },
+            "comment": null
+          }
+        ],
+        "unique": [],
+        "checks": [
+          {
+            "name": "vehicle_details_engine_volume_check",
+            "sqltext": "engine_volume IS NULL OR engine_volume > 0::numeric",
+            "comment": null
+          },
+          {
+            "name": "vehicle_details_mileage_check",
+            "sqltext": "mileage IS NULL OR mileage >= 0",
+            "comment": null
+          },
+          {
+            "name": "vehicle_details_year_check",
+            "sqltext": "year IS NULL OR year >= 1800",
+            "comment": null
+          }
+        ],
+        "indexes": []
+      },
+      "notifications": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".notifications_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "user_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "trade_id",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "event_type",
+            "type": "VARCHAR(50)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "message",
+            "type": "TEXT",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "is_read",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "now()",
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "notifications_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "notifications_trade_id_fkey",
+            "constrained_columns": [
+              "trade_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "trades",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "SET NULL"
+            },
+            "comment": null
+          },
+          {
+            "name": "notifications_user_id_fkey",
+            "constrained_columns": [
+              "user_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "users",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "CASCADE"
+            },
+            "comment": null
+          }
+        ],
+        "unique": [],
+        "checks": [],
+        "indexes": [
+          {
+            "name": "ix_notifications_user_id",
+            "unique": false,
+            "column_names": [
+              "user_id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "reviews": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".reviews_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "trade_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "author_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "recipient_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "rating",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "comment",
+            "type": "TEXT",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "now()",
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "reviews_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "reviews_author_id_fkey",
+            "constrained_columns": [
+              "author_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "users",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          },
+          {
+            "name": "reviews_recipient_id_fkey",
+            "constrained_columns": [
+              "recipient_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "users",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          },
+          {
+            "name": "reviews_trade_id_fkey",
+            "constrained_columns": [
+              "trade_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "trades",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          }
+        ],
+        "unique": [
+          {
+            "column_names": [
+              "trade_id",
+              "author_id"
+            ],
+            "name": "uq_review_trade_author",
+            "comment": null,
+            "dialect_options": {
+              "postgresql_include": [],
+              "postgresql_nulls_not_distinct": false
+            }
+          }
+        ],
+        "checks": [
+          {
+            "name": "review_comment_length",
+            "sqltext": "comment IS NULL OR length(comment) >= 1 AND length(comment) <= 2000",
+            "comment": null
+          },
+          {
+            "name": "review_not_self",
+            "sqltext": "author_id <> recipient_id",
+            "comment": null
+          },
+          {
+            "name": "review_rating_range",
+            "sqltext": "rating >= 1 AND rating <= 5",
+            "comment": null
+          }
+        ],
+        "indexes": [
+          {
+            "name": "ix_reviews_recipient_id_id",
+            "unique": false,
+            "column_names": [
+              "recipient_id",
+              "id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "uq_review_trade_author",
+            "unique": true,
+            "column_names": [
+              "trade_id",
+              "author_id"
+            ],
+            "duplicates_constraint": "uq_review_trade_author",
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "trade_messages": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".trade_messages_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "trade_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "sender_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "client_id",
+            "type": "UUID",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "body",
+            "type": "TEXT",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "now()",
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "read_at",
+            "type": "TIMESTAMP",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "trade_messages_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "trade_messages_sender_id_fkey",
+            "constrained_columns": [
+              "sender_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "users",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          },
+          {
+            "name": "trade_messages_trade_id_fkey",
+            "constrained_columns": [
+              "trade_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "trades",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "CASCADE"
+            },
+            "comment": null
+          }
+        ],
+        "unique": [
+          {
+            "column_names": [
+              "trade_id",
+              "sender_id",
+              "client_id"
+            ],
+            "name": "uq_message_sender_client",
+            "comment": null,
+            "dialect_options": {
+              "postgresql_include": [],
+              "postgresql_nulls_not_distinct": false
+            }
+          }
+        ],
+        "checks": [
+          {
+            "name": "message_body_length",
+            "sqltext": "length(TRIM(BOTH FROM body)) >= 1 AND length(TRIM(BOTH FROM body)) <= 2000",
+            "comment": null
+          }
+        ],
+        "indexes": [
+          {
+            "name": "ix_trade_messages_trade_id_id",
+            "unique": false,
+            "column_names": [
+              "trade_id",
+              "id"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "uq_message_sender_client",
+            "unique": true,
+            "column_names": [
+              "trade_id",
+              "sender_id",
+              "client_id"
+            ],
+            "duplicates_constraint": "uq_message_sender_client",
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      },
+      "reports": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": "nextval('\"public\".reports_id_seq'::regclass)",
+            "autoincrement": true,
+            "comment": null
+          },
+          {
+            "name": "listing_id",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "reporter_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "listing_title",
+            "type": "VARCHAR(150)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "reason",
+            "type": "TEXT",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(20)",
+            "nullable": false,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "response",
+            "type": "TEXT",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "reviewed_by",
+            "type": "INTEGER",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "now()",
+            "autoincrement": false,
+            "comment": null
+          },
+          {
+            "name": "reviewed_at",
+            "type": "TIMESTAMP",
+            "nullable": true,
+            "default": null,
+            "autoincrement": false,
+            "comment": null
+          }
+        ],
+        "pk": {
+          "constrained_columns": [
+            "id"
+          ],
+          "name": "reports_pkey",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        "fk": [
+          {
+            "name": "reports_listing_id_fkey",
+            "constrained_columns": [
+              "listing_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "listings",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {
+              "ondelete": "SET NULL"
+            },
+            "comment": null
+          },
+          {
+            "name": "reports_reporter_id_fkey",
+            "constrained_columns": [
+              "reporter_id"
+            ],
+            "referred_schema": "public",
+            "referred_table": "users",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          },
+          {
+            "name": "reports_reviewed_by_fkey",
+            "constrained_columns": [
+              "reviewed_by"
+            ],
+            "referred_schema": "public",
+            "referred_table": "users",
+            "referred_columns": [
+              "id"
+            ],
+            "options": {},
+            "comment": null
+          }
+        ],
+        "unique": [
+          {
+            "column_names": [
+              "listing_id",
+              "reporter_id"
+            ],
+            "name": "uq_report_listing_reporter",
+            "comment": null,
+            "dialect_options": {
+              "postgresql_include": [],
+              "postgresql_nulls_not_distinct": false
+            }
+          }
+        ],
+        "checks": [
+          {
+            "name": "report_status",
+            "sqltext": "status::text = ANY (ARRAY['pending'::character varying, 'resolved'::character varying, 'dismissed'::character varying]::text[])",
+            "comment": null
+          }
+        ],
+        "indexes": [
+          {
+            "name": "ix_reports_status",
+            "unique": false,
+            "column_names": [
+              "status"
+            ],
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          },
+          {
+            "name": "uq_report_listing_reporter",
+            "unique": true,
+            "column_names": [
+              "listing_id",
+              "reporter_id"
+            ],
+            "duplicates_constraint": "uq_report_listing_reporter",
+            "dialect_options": {
+              "postgresql_include": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  "migrations": [
+    {
+      "id": "0001_users",
+      "parent": null,
+      "description": "Baseline for the existing users table, including avatar_url.",
+      "file": "app/database/migrations/versions/0001_existing_users.py"
+    },
+    {
+      "id": "aed6ba947c71",
+      "parent": "0001_users",
+      "description": "create remaining tradeloop tables",
+      "file": "app/database/migrations/versions/aed6ba947c71_create_remaining_tradeloop_tables.py"
+    },
+    {
+      "id": "bd2a4820a00a",
+      "parent": "aed6ba947c71",
+      "description": "describe the change",
+      "file": "app/database/migrations/versions/bd2a4820a00a_describe_the_change.py"
+    },
+    {
+      "id": "9e8d6db64fa2",
+      "parent": "bd2a4820a00a",
+      "description": "add admin pause flag",
+      "file": "app/database/migrations/versions/9e8d6db64fa2_add_admin_pause_flag.py"
+    },
+    {
+      "id": "c810d2cb4c96",
+      "parent": "9e8d6db64fa2",
+      "description": "add email verification and password reset fields",
+      "file": "app/database/migrations/versions/c810d2cb4c96_add_email_verification_and_password_.py"
+    },
+    {
+      "id": "a1d52e3b7890",
+      "parent": "c810d2cb4c96",
+      "description": "Add private text messages for trade participants.",
+      "file": "app/database/migrations/versions/a1d52e3b7890_add_trade_messages.py"
+    },
+    {
+      "id": "b2e63f4c8901",
+      "parent": "a1d52e3b7890",
+      "description": "Add reviews from completed exchanges.",
+      "file": "app/database/migrations/versions/b2e63f4c8901_add_trade_reviews.py"
+    },
+    {
+      "id": "55409bfb527f",
+      "parent": "b2e63f4c8901",
+      "description": "add listing reports",
+      "file": "app/database/migrations/versions/55409bfb527f_add_listing_reports.py"
+    }
+  ]
+}

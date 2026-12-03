@@ -16,6 +16,9 @@ from app.routers.properties import router as properties_router
 from fastapi.staticfiles import StaticFiles
 from app.services.uploads import MEDIA_DIR
 from app.routers.assistant import router as assistant_router
+from app.routers.account import router as account_router
+from app.routers.messages import router as messages_router
+from app.routers.reviews import router as reviews_router
 
 app = FastAPI(title="TradeLoop")
 
@@ -32,6 +35,9 @@ app.include_router(products_router)
 app.include_router(vehicles_router)
 app.include_router(properties_router)
 app.include_router(assistant_router)
+app.include_router(account_router)
+app.include_router(messages_router)
+app.include_router(reviews_router)
 
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/media", StaticFiles(directory=MEDIA_DIR), name="media")
@@ -42,3 +48,10 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 @app.get("/", include_in_schema=False)
 def homepage():
     return FileResponse(STATIC_DIR / "index.html")
+
+from app.routers.reports import router as reports_router
+app.include_router(reports_router)
+from app.routers.disputes import router as disputes_router
+app.include_router(disputes_router)
+from app.routers.ai import router as ai_router
+app.include_router(ai_router)

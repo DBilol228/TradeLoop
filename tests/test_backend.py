@@ -98,6 +98,12 @@ class BackendTests(unittest.TestCase):
             raise AssertionError("Existing application data or ID counters changed during testing")
 
     def setUp(self):
+        from app.services import auth_limits
+        with auth_limits._lock:
+            auth_limits._requests.clear()
+        from app.services import account_tokens
+        with account_tokens._lock:
+            account_tokens._limits.clear()
         self.connection = self.test_engine.connect()
         self.transaction = self.connection.begin()
         self.db = Session(bind=self.connection, join_transaction_mode="create_savepoint", autoflush=False)
@@ -166,6 +172,258 @@ class BackendTests(unittest.TestCase):
             "offered_listing_id": offered, "requested_listing_id": requested
         })["id"]
 
+    def test_private_trade_chat_permissions_and_unread(self):
+        offered = self.make_listing("alice")
+        requested = self.make_listing("bob")
+        trade_id = self.offer("alice", offered, requested)
+        path = f"/trades/{trade_id}/messages"
+        body = {"body": "  Hello, can we meet tomorrow?  ", "client_id": str(uuid4())}
+        self.request("GET", path, 401)
+        for outsider in ("charlie", "admin"):
+            self.request("GET", path, 404, outsider)
+            self.request("POST", path, 404, outsider, json=body)
+            self.request("POST", path + "/read", 404, outsider, json={"through_id": 1})
+        self.assertEqual(self.request("GET", path, user="alice"), [])
+        message = self.request("POST", path, 201, "alice", json=body)
+        self.assertEqual(message["body"], body["body"].strip())
+        self.assertEqual(message["sender_id"], self.people["alice"])
+        # A retry of the same submission must not duplicate the message.
+        retry = self.request("POST", path, 200, "alice", json=body)
+        self.assertEqual(retry["id"], message["id"])
+        self.request("POST", path, 409, "alice", json={**body, "body": "changed"})
+        for invalid in ("", "   ", "x" * 2001):
+            self.request("POST", path, 422, "bob", json={"body": invalid, "client_id": str(uuid4())})
+        self.request("POST", path, 422, "bob", json={**body, "sender_id": self.people["alice"]})
+        self.assertEqual(self.request("GET", "/chat/unread", user="bob")["total"], 1)
+        self.assertEqual(self.request("GET", "/chat/unread", user="charlie")["total"], 0)
+        self.assertEqual(self.request("GET", "/chat/unread", user="alice")["total"], 0)
+        self.request("POST", path + "/read", 404, "bob", json={"through_id": 999999999})
+        self.request("POST", path + "/read", 204, "bob", json={"through_id": message["id"]})
+        self.assertEqual(self.request("GET", "/chat/unread", user="bob")["total"], 0)
+        self.assertIsNotNone(self.request("GET", path, user="alice")[0]["read_at"])
+        self.request("POST", path + "/read", 204, "bob", json={"through_id": message["id"]})
+        self.db.get(User, self.people["bob"]).is_active = False
+        self.db.commit()
+        self.request("POST", path, 403, "alice", json={**body, "client_id": str(uuid4())})
+        self.request("GET", path, 403, "bob")
+
+    def test_trade_chat_cursor_history_and_read_boundary(self):
+        trade_id = self.offer("alice", self.make_listing("alice"), self.make_listing("bob"))
+        path = f"/trades/{trade_id}/messages"
+        ids = [self.request("POST", path, 201, "alice", json={"body": str(index), "client_id": str(uuid4())})["id"] for index in range(5)]
+        self.assertEqual([row["id"] for row in self.request("GET", path + "?limit=2", user="bob")], ids[-2:])
+        self.assertEqual([row["id"] for row in self.request("GET", path + f"?before_id={ids[-2]}&limit=2", user="bob")], ids[1:3])
+        self.assertEqual([row["id"] for row in self.request("GET", path + f"?after_id={ids[1]}&limit=2", user="bob")], ids[2:4])
+        self.request("GET", path + "?before_id=1&after_id=1", 422, "bob")
+        self.request("POST", path + "/read", 204, "bob", json={"through_id": ids[1]})
+        self.assertEqual(self.request("GET", "/chat/unread", user="bob")["trades"], {str(trade_id): 3})
+        # Reading history must not itself mark unseen messages as read.
+        self.request("GET", path, user="bob")
+        self.assertEqual(self.request("GET", "/chat/unread", user="bob")["total"], 3)
+
+    def test_reviews_require_completed_exchange_and_participation(self):
+        trade_id = self.offer("alice", self.make_listing("alice"), self.make_listing("bob"))
+        path = f"/trades/{trade_id}/reviews"
+        body = {"rating": 5, "comment": "  Everything went well.  "}
+        self.request("POST", path, 401, json=body)
+        for outsider in ("charlie", "admin"):
+            self.request("GET", path, 404, outsider)
+            self.request("POST", path, 404, outsider, json=body)
+        self.request("POST", path, 409, "alice", json=body)
+        self.request("PATCH", f"/trades/{trade_id}/accept", user="bob")
+        self.request("PATCH", f"/trades/{trade_id}/confirm", user="alice")
+        self.request("POST", path, 409, "alice", json=body)
+        self.request("PATCH", f"/trades/{trade_id}/confirm", user="bob")
+        for rating in (0, 6, True, "5", 3.5):
+            self.request("POST", path, 422, "alice", json={**body, "rating": rating})
+        self.request("POST", path, 422, "alice", json={**body, "recipient_id": self.people["alice"]})
+        self.request("POST", path, 422, "alice", json={**body, "comment": "x" * 2001})
+        review = self.request("POST", path, 201, "alice", json=body)
+        self.assertEqual(review["recipient_id"], self.people["bob"])
+        self.assertEqual(review["author"]["id"], self.people["alice"])
+        self.assertEqual(review["comment"], "Everything went well.")
+        self.assertNotIn("email", review["author"])
+        self.assertNotIn("password_hash", review["author"])
+        self.request("POST", path, 409, "alice", json=body)
+        other = self.request("POST", path, 201, "bob", json={"rating": 4, "comment": "  "})
+        self.assertEqual(other["recipient_id"], self.people["alice"])
+        self.assertIsNone(other["comment"])
+        self.assertEqual(len(self.request("GET", path, user="alice")), 2)
+        public = self.request("GET", f'/users/{self.people["bob"]}/reviews')
+        self.assertEqual(public["total"], 1)
+        self.assertEqual(public["average_rating"], 5)
+        self.assertEqual(public["items"][0]["id"], review["id"])
+        empty = self.request("GET", f'/users/{self.people["charlie"]}/reviews')
+        self.assertEqual(empty["total"], 0)
+        self.assertIsNone(empty["average_rating"])
+
+    def test_reviews_pagination_averages_and_blocked_accounts(self):
+        bob_id = self.people["bob"]
+        for author, rating in (("alice", 5), ("charlie", 2)):
+            trade = self.offer(author, self.make_listing(author), self.make_listing("bob"))
+            self.request("PATCH", f"/trades/{trade}/accept", user="bob")
+            self.request("PATCH", f"/trades/{trade}/confirm", user=author)
+            self.request("PATCH", f"/trades/{trade}/confirm", user="bob")
+            self.request("POST", f"/trades/{trade}/reviews", 201, author, json={"rating": rating})
+        first = self.request("GET", f"/users/{bob_id}/reviews?limit=1")
+        second = self.request("GET", f"/users/{bob_id}/reviews?limit=1&offset=1")
+        self.assertEqual(first["total"], 2)
+        self.assertEqual(first["average_rating"], 3.5)
+        self.assertGreater(first["items"][0]["id"], second["items"][0]["id"])
+        self.request("GET", f"/users/{bob_id}/reviews?limit=0", 422)
+        self.request("GET", "/users/999999999/reviews", 404)
+        self.db.get(User, bob_id).is_active = False
+        self.db.commit()
+        self.request("GET", f"/users/{bob_id}/reviews", 404)
+        self.request("POST", f"/trades/{trade}/reviews", 403, "bob", json={"rating": 5})
+
+    def test_listing_reports(self):
+        listing = self.make_listing('alice')
+        path = f'/listings/{listing}/reports'
+        body = {'reason': 'The description is misleading.'}
+        self.request('POST', path, 401, json=body)
+        self.request('POST', path, 400, 'alice', json=body)
+        report = self.request('POST', path, 201, 'bob', json=body)
+        self.request('POST', path, 409, 'bob', json=body)
+        self.request('POST', path, 422, 'charlie', json={'reason':'short'})
+        self.assertEqual(self.request('GET','/reports/mine',user='alice'), [])
+        self.assertEqual(self.request('GET','/reports/mine',user='bob')[0]['id'], report['id'])
+        self.request('GET','/admin/reports',403,'bob')
+        decision = {'status':'resolved','response':'Reviewed by the administrator.'}
+        self.request('PATCH',f'/admin/reports/{report["id"]}',403,'bob',json=decision)
+        self.request('PATCH',f'/admin/reports/{report["id"]}',user='admin',json=decision)
+        self.request('PATCH',f'/admin/reports/{report["id"]}',409,'admin',json=decision)
+        self.assertEqual(self.request('GET','/reports/mine',user='bob')[0]['response'],decision['response'])
+
+    def test_dispute_permissions_freeze_and_cancellation(self):
+        first, second = self.make_listing('alice'), self.make_listing('bob')
+        trade = self.offer('alice', first, second)
+        path = f'/trades/{trade}/dispute'
+        body = {'reason': 'The exchange conditions were not followed.'}
+        self.request('POST', path, 401, json=body)
+        self.request('POST', path, 404, 'charlie', json=body)
+        self.request('GET', path, 404, 'admin')
+        self.request('POST', path, 409, 'alice', json=body)
+        self.request('PATCH', f'/trades/{trade}/accept', user='bob')
+        self.request('PATCH', f'/trades/{trade}/confirm', user='alice')
+        self.assertIsNone(self.request('GET', path, user='bob'))
+        self.request('POST', path, 422, 'alice', json={'reason':'short'})
+        dispute = self.request('POST', path, 201, 'alice', json=body)
+        self.request('POST', path, 409, 'bob', json=body)
+        self.assertEqual(self.request('GET', path, user='bob')['id'], dispute['id'])
+        self.request('PATCH', f'/trades/{trade}/confirm', 409, 'bob')
+        self.request('GET', '/admin/disputes', 403, 'alice')
+        decision = {'status':'cancelled','response':'Exchange cancelled after reviewing the problem.'}
+        self.request('PATCH', f'/admin/disputes/{dispute["id"]}', 403, 'bob', json=decision)
+        self.request('PATCH', f'/admin/disputes/{dispute["id"]}', user='admin', json=decision)
+        self.assertEqual(self.db.get(Trade,trade).status,'cancelled')
+        for listing_id in (first,second):
+            item=self.db.get(Listing,listing_id)
+            self.assertEqual(item.status,'paused')
+            self.assertTrue(item.is_admin_paused)
+        self.request('PATCH', f'/admin/disputes/{dispute["id"]}',409,'admin',json=decision)
+        self.request('PATCH', f'/listings/{first}/status',403,'alice',json={'status':'available'})
+        notes=self.request('GET','/notifications',user='bob')
+        self.assertTrue(any(note['event_type']=='dispute_opened' for note in notes))
+        self.assertTrue(any(note['event_type']=='dispute_reviewed' for note in notes))
+
+    def test_dispute_dismissal_and_completed_trade(self):
+        trade=self.offer('alice',self.make_listing('alice'),self.make_listing('bob'))
+        self.request('PATCH',f'/trades/{trade}/accept',user='bob')
+        dispute=self.request('POST',f'/trades/{trade}/dispute',201,'bob',json={'reason':'Please review these exchange conditions.'})
+        self.request('PATCH',f'/admin/disputes/{dispute["id"]}',user='admin',json={'status':'dismissed','response':'The participants can continue their exchange.'})
+        self.request('PATCH',f'/trades/{trade}/confirm',user='alice')
+        self.request('PATCH',f'/trades/{trade}/confirm',user='bob')
+        completed=self.offer('alice',self.make_listing('alice'),self.make_listing('bob'))
+        self.request('PATCH',f'/trades/{completed}/accept',user='bob')
+        for participant in ('alice','bob'):
+            self.request('PATCH',f'/trades/{completed}/confirm',user=participant)
+        dispute=self.request('POST',f'/trades/{completed}/dispute',201,'alice',json={'reason':'A problem was found after the exchange.'})
+        self.request('PATCH',f'/admin/disputes/{dispute["id"]}',409,'admin',json={'status':'cancelled','response':'Attempt to reverse a completed exchange.'})
+        self.request('PATCH',f'/admin/disputes/{dispute["id"]}',user='admin',json={'status':'resolved','response':'The participants agreed on a solution.'})
+        self.assertEqual(self.db.get(Trade,completed).status,'completed')
+
+    def test_admin_cannot_decide_own_dispute(self):
+        trade=self.offer('admin',self.make_listing('admin'),self.make_listing('bob'))
+        self.request('PATCH',f'/trades/{trade}/accept',user='bob')
+        dispute=self.request('POST',f'/trades/{trade}/dispute',201,'bob',json={'reason':'This exchange needs an independent review.'})
+        self.request('PATCH',f'/admin/disputes/{dispute["id"]}',403,'admin',json={'status':'dismissed','response':'Trying to decide my own exchange dispute.'})
+
+    def test_catalog_visibility_and_trade_history(self):
+        own = self.make_listing('alice')
+        other = self.make_listing('bob')
+        vehicle = self.make_listing('bob', slug='vehicles')
+        home = self.make_listing('bob', slug='properties')
+        self.request('POST','/favorites',201,'charlie',json={'listing_id':vehicle})
+        self.request('PATCH', f'/listings/{other}/status', user='bob', json={'status':'paused'})
+        self.request('GET', f'/listings/{other}', 404)
+        self.request('GET', f'/listings/{other}', 404, 'charlie')
+        self.request('GET', f'/listings/{other}', user='bob')
+        self.request('GET', f'/listings/{other}', user='admin')
+        self.request('GET', f'/listings/{other}/similar', 404)
+        self.request('GET', f'/trades/compare/{own}/{other}', 404)
+        self.request('POST', '/favorites', 404, 'charlie', json={'listing_id':other})
+        self.request('POST', f'/listings/{other}/reports', 404, 'charlie', json={'reason':'Do not expose a hidden listing title.'})
+        self.request('PATCH', f'/listings/{other}/status', user='bob', json={'status':'available'})
+        trade = self.offer('alice', own, other)
+        self.request('PATCH', f'/trades/{trade}/accept', user='bob')
+        self.request('GET', f'/listings/{other}', 404)
+        self.request('GET', f'/listings/{other}', user='alice')
+        self.request('GET', f'/trades/compare/{own}/{other}', user='alice')
+        self.request('GET', f'/listings/{other}', 404, 'charlie')
+        self.db.get(User, self.people['bob']).is_active=False
+        self.db.commit()
+        self.assertEqual(self.request('GET','/favorites',user='charlie'),[])
+        for route in ('/listings','/products','/vehicles','/properties'):
+            rows=self.request('GET',route)['items']
+            self.assertFalse(any(row['owner_id']==self.people['bob'] for row in rows))
+        for listing_id in (vehicle,home):self.request('GET',f'/listings/{listing_id}',404)
+        candidate=self.make_listing('charlie')
+        matches=self.request('GET',f'/matches/{candidate}',user='charlie')
+        self.assertFalse(any(row['listing']['owner_id']==self.people['bob'] for row in matches))
+
+    def test_editor_transaction_rolls_back_metadata_and_images(self):
+        listing_id=self.make_listing('alice')
+        original=self.request('GET',f'/listings/{listing_id}',user='alice')
+        payload={'title':'Atomic edited title','description':'New description for the listing.','city':'Dushanbe','estimated_value':'850',
+                 'condition':'used','category_id':original['category_id'],'product':{'brand':'NewBrand','model':'NewModel'},'preferences':[]}
+        import json
+        image=BytesIO();Image.new('RGB',(20,20)).save(image,format='PNG')
+        path=f'/listings/{listing_id}/editor'
+        self.request('PUT',path,400,'alice',data={'payload':json.dumps(payload)},files=[('files',('good.png',image.getvalue(),'image/png')),('files',('bad.png',b'not an image','image/png'))])
+        unchanged=self.request('GET',f'/listings/{listing_id}',user='alice')
+        self.assertEqual(unchanged['title'],original['title'])
+        self.assertEqual(unchanged['product'],original['product'])
+        self.assertEqual(unchanged['images'],[])
+        self.assertFalse(list(self.media.rglob('*.png')))
+        invalid={**payload,'preferences':[{'category_id':999999999}]}
+        self.request('PUT',path,404,'alice',data={'payload':json.dumps(invalid)})
+        self.assertEqual(self.request('GET',f'/listings/{listing_id}',user='alice')['title'],original['title'])
+        saved=self.request('PUT',path,user='alice',data={'payload':json.dumps(payload)},files=[('files',('good.png',image.getvalue(),'image/png'))])
+        self.assertEqual(saved['title'],payload['title'])
+        self.assertEqual(saved['product']['brand'],'NewBrand')
+        self.assertEqual(len(saved['images']),1)
+        self.request('PUT',path,403,'bob',data={'payload':json.dumps(payload)})
+        created=self.request('POST','/listings/save',201,'bob',data={'payload':json.dumps(payload)})
+        self.assertEqual(created['owner_id'],self.people['bob'])
+
+    def test_login_and_registration_limits(self):
+        user=self.db.get(User,self.people['alice'])
+        for _ in range(10):self.request('POST','/auth/login',401,data={'username':user.username,'password':'wrong-password'})
+        self.request('POST','/auth/login',429,data={'username':user.username,'password':self.password})
+        self.request('POST','/auth/login',data={'username':self.db.get(User,self.people['bob']).username,'password':self.password})
+        for _ in range(5):self.request('POST','/auth/register',409,json={'username':user.username,'email':user.email,'password':self.password})
+        self.request('POST','/auth/register',429,json={'username':user.username,'email':user.email,'password':self.password})
+
+    def test_literal_search_includes_brand_model_and_subcategory(self):
+        listing=self.make_listing('alice',title='Portable computer')
+        row=self.db.get(Listing,listing)
+        row.product.brand='UniqueBrand';row.product.model='MacBook Air'
+        sub=Subcategory(name='Laptops',category_id=row.category_id);self.db.add(sub);self.db.flush();row.subcategory_id=sub.id;self.db.commit()
+        for keyword in ('laptop','UniqueBrand','MacBook'):
+            found=self.request('GET','/listings',params={'search':keyword})['items']
+            self.assertIn(listing,[item['id'] for item in found])
+
     def test_auth_and_profiles(self):
         self.request("GET", "/docs")
         self.request("GET", "/openapi.json")
@@ -173,6 +431,13 @@ class BackendTests(unittest.TestCase):
         person = self.request("POST", "/auth/register", 201, json=body)
         self.assertEqual(person["role"], "user")
         self.assertNotIn("password_hash", person)
+        self.assertFalse(person["is_email_verified"])
+        for private_field in ("token_version", "email_verification_token_hash", "email_verification_expires_at", "password_reset_token_hash", "password_reset_expires_at"):
+            self.assertNotIn(private_field, person)
+        created = self.db.get(User, person["id"])
+        self.assertEqual(created.token_version, 0)
+        self.assertIsNone(created.email_verification_token_hash)
+        self.assertIsNone(created.password_reset_token_hash)
         self.request("POST", "/auth/register", 409, json=body)
         self.request("POST", "/auth/login", 401, data={"username": body["username"], "password": "wrong"})
         token = self.request("POST", "/auth/login", data={"username": body["username"], "password": self.password})
@@ -445,6 +710,182 @@ class BackendTests(unittest.TestCase):
         self.db.commit()
         self.request("POST", "/assistant/chat", 403, "alice", json=payload)
 
+
+    def test_email_verification_link_is_private_and_one_use(self):
+        from app.services.account_tokens import token_hash
+        self.request("POST", "/auth/request-email-verification", 401, json={})
+        with patch("app.routers.account.deliver_account_email") as delivery:
+            response=self.request("POST", "/auth/request-email-verification", 200, "alice", json={"language":"ru"})
+            raw=delivery.call_args.args[2]
+            self.assertEqual(response["message"],"verification_email_requested")
+            self.assertNotIn(raw,str(response))
+            user=self.db.get(User,self.people["alice"])
+            self.assertEqual(user.email_verification_token_hash,token_hash(raw))
+            self.assertGreater(user.email_verification_expires_at,datetime.now(timezone.utc))
+            self.request("POST", "/auth/reset-password", 400, json={"token":raw,"new_password":"AnotherPassword123!"})
+            self.request("POST", "/auth/verify-email", json={"token":raw})
+            me=self.request("GET", "/auth/me", user="alice")
+            self.assertTrue(me["is_email_verified"])
+            self.assertNotIn("email_verification_token_hash",me)
+            self.request("POST", "/auth/verify-email", 400, json={"token":raw})
+            self.assertIsNone(self.db.get(User,self.people["alice"]).email_verification_token_hash)
+
+    def test_password_reset_changes_password_and_invalidates_sessions(self):
+        from app.services.account_tokens import token_hash
+        user=self.db.get(User,self.people["alice"])
+        email=user.email
+        with patch("app.routers.account.deliver_account_email") as delivery:
+            known=self.request("POST", "/auth/forgot-password", json={"email":email,"language":"en"})
+            raw=delivery.call_args.args[2]
+            self.assertEqual(self.db.get(User,user.id).password_reset_token_hash,token_hash(raw))
+            unknown=self.request("POST", "/auth/forgot-password", json={"email":"missing@example.com","language":"en"})
+            self.assertEqual(known,unknown)
+            self.assertIsNone(delivery.call_args.args[0])
+            self.request("POST", "/auth/verify-email", 400, json={"token":raw})
+            self.request("POST", "/auth/reset-password", 422, json={"token":raw,"new_password":"short"})
+            self.request("POST", "/auth/reset-password", json={"token":raw,"new_password":"ReplacementPassword123!"})
+            self.request("GET", "/auth/me", 401, "alice")
+            self.request("POST", "/auth/login", 401, data={"username":user.username,"password":self.password})
+            result=self.request("POST", "/auth/login", data={"username":user.username,"password":"ReplacementPassword123!"})
+            claims=jwt.decode(result["access_token"],settings.SECRET_KEY,algorithms=[settings.ALGORITHM])
+            self.assertEqual(claims["ver"],1)
+            fresh=self.client.get('/auth/me',headers={'Authorization':'Bearer '+result['access_token']})
+            self.assertEqual(fresh.status_code,200)
+            self.request("POST", "/auth/reset-password", 400, json={"token":raw,"new_password":"ReplacementPassword123!"})
+            self.assertIsNone(self.db.get(User,user.id).password_reset_token_hash)
+
+    def test_account_links_expiry_resend_and_email_change(self):
+        with patch("app.routers.account.deliver_account_email") as delivery, patch("app.routers.account.limit_account_action"):
+            self.request("POST", "/auth/request-email-verification", user="alice", json={})
+            first=delivery.call_args.args[2]
+            self.request("POST", "/auth/request-email-verification", user="alice", json={})
+            second=delivery.call_args.args[2]
+            self.assertNotEqual(first,second)
+            self.request("POST", "/auth/verify-email", 400, json={"token":first})
+            user=self.db.get(User,self.people["alice"])
+            user.email_verification_expires_at=datetime.now(timezone.utc)-timedelta(seconds=1)
+            self.db.commit()
+            self.request("POST", "/auth/verify-email", 400, json={"token":second})
+            self.request("POST", "/auth/forgot-password", json={"email":user.email})
+            reset=delivery.call_args.args[2]
+            user=self.db.get(User,self.people["alice"])
+            user.is_email_verified=True
+            self.db.commit()
+            result=self.request("PATCH", "/users/me", user="alice", json={"email":"changed"+self.marker+"@example.com"})
+            self.assertFalse(result["is_email_verified"])
+            self.request("POST", "/auth/reset-password", 400, json={"token":reset,"new_password":"ReplacementPassword123!"})
+            self.assertIsNone(self.db.get(User,self.people["alice"]).email_verification_token_hash)
+
+    def test_blocked_account_cannot_reset_or_verify(self):
+        with patch("app.routers.account.deliver_account_email") as delivery:
+            user=self.db.get(User,self.people["bob"])
+            self.request("POST", "/auth/forgot-password", json={"email":user.email})
+            reset=delivery.call_args.args[2]
+            self.request("POST", "/auth/request-email-verification", user="bob", json={})
+            verify=delivery.call_args.args[2]
+            user.is_active=False
+            self.db.commit()
+            self.request("POST", "/auth/reset-password", 400, json={"token":reset,"new_password":"ReplacementPassword123!"})
+            self.request("POST", "/auth/verify-email", 400, json={"token":verify})
+            self.request("POST", "/auth/request-email-verification", 403, "bob", json={})
+
+
+    def test_multiswap_unequal_values_and_all_item_reservations(self):
+        offered = [self.make_listing("alice", value=1000)]
+        requested = [self.make_listing("bob", value=300), self.make_listing("bob", value=400)]
+        trade = self.request("POST", "/trades", 201, "alice", json={
+            "offered_listing_ids": offered, "requested_listing_ids": requested})
+        self.assertEqual(trade["requested_listing_ids"], requested)
+        path = f'/trades/{trade["id"]}'
+        self.request("PATCH", path + "/accept", user="bob")
+        for i in offered + requested:
+            self.assertEqual(self.db.get(Listing, i).status, "reserved")
+            self.request("GET", f"/listings/{i}", user="alice")
+            self.request("GET", f"/listings/{i}", user="bob")
+            self.request("GET", f"/listings/{i}", 404, "charlie")
+        self.request("PATCH", path + "/confirm", user="alice")
+        result = self.request("PATCH", path + "/confirm", user="bob")
+        self.assertEqual(result["status"], "completed")
+        for i in offered + requested:
+            self.assertEqual(self.db.get(Listing, i).status, "traded")
+
+    def test_multiswap_validation_conflicts_and_dispute_cancel(self):
+        a = [self.make_listing("alice"), self.make_listing("alice")]
+        b = [self.make_listing("bob"), self.make_listing("bob")]
+        c = self.make_listing("charlie")
+        for body in [dict(offered_listing_ids=[], requested_listing_ids=b),
+                     dict(offered_listing_ids=[a[0], a[0]], requested_listing_ids=b),
+                     dict(offered_listing_ids=a, requested_listing_ids=[a[0]]),
+                     dict(offered_listing_ids=a * 6, requested_listing_ids=b)]:
+            self.request("POST", "/trades", 422, "alice", json=body)
+        self.request("POST", "/trades", 400, "alice", json={"offered_listing_ids": a, "requested_listing_ids": [b[0], c]})
+        self.request("POST", "/trades", 403, "alice", json={"offered_listing_ids": [a[0], c], "requested_listing_ids": b})
+        first = self.request("POST", "/trades", 201, "alice", json={"offered_listing_ids": a, "requested_listing_ids": b})
+        second = self.offer("charlie", c, a[1])
+        path = f'/trades/{first["id"]}'
+        self.request("PATCH", path + "/accept", user="bob")
+        self.request("PATCH", f"/trades/{second}/accept", 409, "alice")
+        dispute = self.request("POST", path + "/dispute", 201, "alice", json={"reason": "Need to cancel all the items in this bundle."})
+        self.request("PATCH", f'/admin/disputes/{dispute["id"]}', user="admin", json={"status": "cancelled", "response": "Cancel this entire bundle after review."})
+        for i in a + b:
+            self.assertEqual(self.db.get(Listing, i).status, "paused")
+
+    def test_ai_semantic_search_visibility_filters_usage_and_fallback(self):
+        import httpx
+        from pydantic import SecretStr
+        from app.services import assistant, ai_features
+        with assistant._lock:
+            assistant._requests.clear()
+        found = self.make_listing("bob", value=500, title="MacBook Air M2", product={"brand": "Apple", "model": "MacBook Air"})
+        hidden = self.make_listing("bob", value=500, title="MacBook hidden", product={"brand": "Apple"})
+        self.db.get(Listing, hidden).status = "paused"
+        self.db.commit()
+        self.assertEqual(self.request("GET", "/listings?search=laptop")["total"], 0)
+        real_client = httpx.Client
+        def response(request):
+            return httpx.Response(200, json={"choices": [{"message": {"content": '{"terms":["MacBook","ноутбук"]}'}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 20}})
+        with patch.object(settings, "GROQ_API_KEY", SecretStr("test-only")), patch.object(settings, "AI_MODEL_PRICES", {settings.GROQ_MODEL: {"input": 1, "output": 2}}), patch.object(ai_features.httpx, "Client", side_effect=lambda **kw: real_client(transport=httpx.MockTransport(response), **kw)):
+            result = self.request("POST", "/ai/search", user="alice", json={"query": "laptop", "max_value": 600})
+            self.assertEqual(result["mode"], "ai")
+            self.assertEqual([i["id"] for i in result["items"]], [found])
+            result = self.request("POST", "/ai/search", user="alice", json={"query": "laptop", "max_value": 400})
+            self.assertEqual(result["total"], 0)
+        self.request("GET", "/admin/ai-usage", 401)
+        self.request("GET", "/admin/ai-usage", 403, "alice")
+        stats = self.request("GET", "/admin/ai-usage", user="admin")
+        self.assertEqual(stats["totals"]["requests"], 2)
+        self.assertAlmostEqual(float(stats["totals"]["estimated_cost_usd"]), .00028)
+        self.assertIsNone(stats["actual_billed_usd"])
+        with patch.object(settings, "GROQ_API_KEY", None):
+            result = self.request("POST", "/ai/search", user="alice", json={"query": "MacBook"})
+        self.assertEqual(result["mode"], "literal_fallback")
+        self.assertEqual([i["id"] for i in result["items"]], [found])
+
+    def test_ai_photo_draft_is_validated_and_never_publishes(self):
+        import httpx, json
+        from pydantic import SecretStr
+        from app.services import assistant, ai_features
+        with assistant._lock:
+            assistant._requests.clear()
+        count = self.db.scalar(select(func.count(Listing.id)))
+        image = BytesIO(); Image.new("RGB", (40, 30), "blue").save(image, format="PNG")
+        draft = {"title": "Test laptop", "description": "Visible blue laptop.", "category_id": 9999999,
+                 "subcategory_id": 9999999, "brand": None, "estimated_value": "450.00", "confidence": "low"}
+        real_client = httpx.Client
+        def response(request):
+            payload = json.loads(request.content)
+            self.assertTrue(payload["messages"][1]["content"][1]["image_url"]["url"].startswith("data:image/jpeg;base64,"))
+            return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(draft)}}], "usage": {"prompt_tokens": 200, "completion_tokens": 80}})
+        with patch.object(settings, "GROQ_API_KEY", SecretStr("test-only")), patch.object(settings, "AI_MODEL_PRICES", {}), patch.object(ai_features.httpx, "Client", side_effect=lambda **kw: real_client(transport=httpx.MockTransport(response), **kw)):
+            result = self.request("POST", "/ai/listing-draft", user="alice", data={"language": "ru"}, files=[("files", ("test.png", image.getvalue(), "image/png"))])
+        self.assertIsNone(result["category_id"])
+        self.assertIsNone(result["subcategory_id"])
+        self.assertEqual(self.db.scalar(select(func.count(Listing.id))), count)
+        self.request("POST", "/ai/listing-draft", 422, "alice", files=[("files", ("bad.jpg", b"not an image", "image/jpeg"))])
+        stats = self.request("GET", "/admin/ai-usage", user="admin")
+        self.assertEqual(stats["totals"]["requests"], 1)
+        self.assertIsNone(stats["totals"]["estimated_cost_usd"])
 
 if __name__ == "__main__":
     unittest.main()

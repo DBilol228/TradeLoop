@@ -2,7 +2,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
-from app.core.security import get_current_user
+from app.core.security import get_current_user, get_optional_user
 from app.database.database import get_db
 from app.models.trade import Trade
 from app.models.user import User
@@ -77,9 +77,10 @@ def get_trade(
 def compare_listings(
     first_listing_id: int,
     second_listing_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    viewer: User | None = Depends(get_optional_user)
 ):
-    return compare_values(db, first_listing_id, second_listing_id)
+    return compare_values(db, first_listing_id, second_listing_id, viewer)
 
 def save_trade_action(db, trade_id, current_user, action):
     try:

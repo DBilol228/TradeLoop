@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
-from sqlalchemy import select
+from sqlalchemy import and_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 from app.core.security import get_current_user
@@ -8,6 +8,7 @@ from app.models.favorite import Favorite
 from app.models.listing import Listing
 from app.models.user import User
 from app.schemas.favorite import FavoriteCreate, FavoriteResponse
+from app.services.listing_access import visible_listing, public_listing_conditions
 
 router = APIRouter(prefix="/favorites", tags=["Favorites"])
 
@@ -17,9 +18,7 @@ def add_favorite(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    listing = db.get(Listing, data.listing_id)
-    if listing is None:
-        raise HTTPException(status_code=404, detail="Listing not found")
+    listing = visible_listing(db, data.listing_id, current_user)
     favorite = Favorite(
         user_id=current_user.id,
         listing_id=data.listing_id
@@ -45,7 +44,8 @@ def get_favorites(
     current_user: User = Depends(get_current_user)
 ):
     query = select(Favorite).where(
-        Favorite.user_id == current_user.id
+        Favorite.user_id == current_user.id,
+        Favorite.listing.has(and_(*public_listing_conditions()))
     )
     if category_id is not None:
         query = query.where(

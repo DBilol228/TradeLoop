@@ -18,6 +18,8 @@ from app.models import Category, Listing, Subcategory, User
 from app.schemas.assistant import AssistantRequest, AssistantResponse
 from app.schemas.listing import ListingSummary
 from app.services.matching import find_matches
+from app.services.listing_search import text_search
+from app.services.ai_usage import recorded_post, usage_context
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 _lock = Lock()
@@ -127,7 +129,7 @@ class ListingTools:
             if name == "search_listings":
                 query = select(Listing).join(User, Listing.owner_id == User.id).join(Category, Listing.category_id == Category.id).where(Listing.status == "available", User.is_active.is_(True))
                 if args.query:
-                    query = query.where(or_(Listing.title.icontains(args.query, autoescape=True), Listing.description.icontains(args.query, autoescape=True)))
+                    query = query.where(text_search(args.query))
                 if args.city:
                     query = query.where(Listing.city.icontains(args.city, autoescape=True))
                 if args.category != "all":
@@ -172,7 +174,7 @@ def groq_completion(client, messages, use_tools=True):
     if use_tools:
         payload.update(tools=TOOLS, tool_choice="auto", parallel_tool_calls=False)
     try:
-        response = client.post(GROQ_URL, json=payload)
+        response = recorded_post(client, GROQ_URL, payload)
         if response.status_code in (401, 403):
             raise HTTPException(503, detail="assistant_key_error")
         if response.status_code == 429:
@@ -216,7 +218,7 @@ Current listing page ID (not verified yet): {request.listing_id or 'none'}. Use 
     messages.extend(message.model_dump() for message in request.history)
     messages.append({"role": "user", "content": request.message})
     tools = ListingTools(db, user)
-    with chat_slot(user.id), httpx.Client(headers={"Authorization": "Bearer " + settings.GROQ_API_KEY.get_secret_value()}, timeout=httpx.Timeout(20, connect=5), follow_redirects=False) as client:
+    with chat_slot(user.id), usage_context(db, user.id, "assistant"), httpx.Client(headers={"Authorization": "Bearer " + settings.GROQ_API_KEY.get_secret_value()}, timeout=httpx.Timeout(20, connect=5), follow_redirects=False) as client:
         deadline = time.monotonic() + 65
         for round_number in range(4):
             if time.monotonic() > deadline:
