@@ -15,6 +15,7 @@ TradeLoop is a learning project for exchanging goods, vehicles, and properties. 
 - Admin tools for user blocking, listing moderation, categories, subcategories, and statistics.
 - Responsive interface, animated light/dark themes, and English, Russian, and Tajik translations.
 - Groq AI assistant for finding listings, comparing estimated values, and explaining exchanges.
+- Browser voice dictation and read-aloud controls in the assistant; [usage and browser limitations](docs/technical/ASSISTANT_VOICE_RU.md).
 - AI search with multilingual query expansion, editable listing drafts from photos, and admin AI usage/cost estimates.
 - MultiSwap: 1–10 listings on each side, with unequal values allowed and atomic reservation of the whole bundle.
 

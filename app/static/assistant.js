@@ -43,8 +43,12 @@
   panel.setAttribute('role','dialog');panel.setAttribute('aria-labelledby','assistant-title');
   document.body.append(launcher,panel);
   const state = {userId:null, open:false, configured:null, busy:false, turns:[], messages:[], error:'', draft:'', request:null, version:0};
+  const voice=window.createTradeLoopVoice({getContext:()=>state,onChange:()=>render(),onDraft:value=>{
+    state.draft=value;const input=document.querySelector('#assistant-input');if(input)input.value=value;
+  }});
 
   function close() {
+    voice.reset();
     state.open=false;panel.hidden=true;launcher.setAttribute('aria-expanded','false');launcher.focus();
   }
 
@@ -75,7 +79,7 @@
     const title=node('div','ai-title-block');const h2=node('h2','',t('aiTitle'));h2.id='assistant-title';
     title.append(h2,node('p','',t('aiReadOnly')));
     const clear=node('button','icon-button ai-clear');clear.type='button';clear.innerHTML=symbol('trash');clear.title=t('aiClear');clear.setAttribute('aria-label',t('aiClear'));clear.disabled=state.busy||!state.messages.length;
-    clear.addEventListener('click',()=>{state.turns=[];state.messages=[];state.error='';state.draft='';render();document.querySelector('#assistant-input')?.focus();});
+    clear.addEventListener('click',()=>{voice.reset();state.turns=[];state.messages=[];state.error='';state.draft='';render();document.querySelector('#assistant-input')?.focus();});
     const exit=node('button','icon-button');exit.type='button';exit.innerHTML=symbol('close');exit.setAttribute('aria-label',t('close'));exit.addEventListener('click',close);
     header.append(emblem,title,clear,exit);panel.append(header);
     const body=node('div','ai-conversation');body.id='assistant-conversation';body.setAttribute('aria-busy',String(state.busy));
@@ -95,6 +99,13 @@
     for (const message of state.messages) {
       const bubble=node('article',`ai-message ai-message-${message.role}`);
       bubble.append(node('span','ai-message-author',t(message.role==='user'?'aiYou':'aiTitle')),node('p','',message.content));
+      if(message.role==='assistant'){
+        const read=node('button','ai-read',t(voice.isReading(message)?'avStopRead':'avRead'));
+        read.type='button';read.disabled=state.busy||!voice.canSpeak;read.dataset.voiceRead='';
+        read.setAttribute('aria-pressed',String(voice.isReading(message)));
+        if(!voice.canSpeak)read.title=t('avNoVoice');
+        read.addEventListener('click',()=>voice.read(message));bubble.append(read);
+      }
       body.append(bubble);
       if (message.listings?.length) {
         const results=node('div','ai-results');results.append(node('p','ai-results-label',t('aiRelated')));
@@ -112,11 +123,27 @@
     const label=node('label','sr-only',t('aiPlaceholder'));label.htmlFor='assistant-input';
     const input=node('textarea');input.id='assistant-input';input.name='message';input.rows=2;input.maxLength=2000;input.required=true;
     input.placeholder=t('aiPlaceholder');input.value=state.draft;input.disabled=state.busy||state.configured!==true;
+    input.readOnly=voice.listening;
     input.addEventListener('input',()=>{state.draft=input.value;});
     input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();form.requestSubmit();}});
-    const send=node('button','button button-blue compact',t('aiSend'));send.type='submit';send.disabled=state.busy||state.configured!==true;
+    const send=node('button','button button-blue compact',t('aiSend'));send.type='submit';send.disabled=state.busy||state.configured!==true||voice.listening;
     form.append(label,input,send);form.addEventListener('submit',submit);
-    panel.append(form,node('p','ai-privacy',t('aiPrivacy')));
+    panel.append(form);
+    const controls=node('div','ai-voice-controls');
+    const mic=node('button','ai-mic',t(voice.listening?'avStopMic':'avMic'));mic.type='button';mic.id='assistant-mic';
+    mic.disabled=state.busy||state.configured!==true||!voice.canRecord;mic.setAttribute('aria-pressed',String(voice.listening));
+    mic.title=t(voice.micUnavailable||'avMic');mic.addEventListener('click',()=>voice.startRecording());
+    const languageLabel=node('label','ai-voice-language',t('avLanguageLabel'));
+    const language=node('select');language.id='assistant-voice-language';language.disabled=state.busy;
+    for(const [value,label] of [['en','English'],['ru','Русский']]){
+      const option=node('option','',label);option.value=value;option.selected=voice.language===value;language.append(option);
+    }
+    language.addEventListener('change',()=>voice.setLanguage(language.value));languageLabel.append(language);
+    controls.append(mic,languageLabel);panel.append(controls);
+    const voiceStatus=node('p','ai-voice-status',voice.notice?t(voice.notice):voice.micUnavailable?t(voice.micUnavailable):'');
+    voiceStatus.setAttribute('role','status');voiceStatus.setAttribute('aria-live','polite');panel.append(voiceStatus);
+    const privacy=node('details','ai-voice-privacy');privacy.append(node('summary','',t('avPrivacy').split('.')[0]),node('p','',t('avPrivacy')));
+    panel.append(privacy,node('p','ai-privacy',t('aiPrivacy')));
     requestAnimationFrame(()=>{
       if (!state.open) return;
       if(state.messages.length) body.scrollTop=body.scrollHeight;
@@ -135,6 +162,8 @@
     event.stopPropagation();
     const message=state.draft.trim();
     if(!message||state.busy||!state.userId||!state.configured)return;
+    if(voice.listening)return;
+    voice.reset();
     state.busy=true;state.error='';state.draft='';
     state.messages.push({role:'user',content:message});
     const version=++state.version;
@@ -171,11 +200,15 @@
   });
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&state.open){event.preventDefault();close();}});
   window.tradeLoopAssistant={sync(userId){
+    voice.syncLanguage();
     if(userId!==state.userId){
+      voice.reset();
       state.version++;state.request?.abort();state.request=null;state.busy=false;state.userId=userId;state.turns=[];state.messages=[];state.draft='';state.error='';state.configured=null;
       if(state.open&&userId)status();
     }
     render();
   }};
+  window.addEventListener('pagehide',()=>voice.reset());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){voice.reset();render();}});
   window.tradeLoopAssistant.sync(typeof S!=='undefined'?(S.user?.id||null):null);
 })();
