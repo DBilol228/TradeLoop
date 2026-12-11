@@ -1,17 +1,12 @@
 import hashlib
 import secrets
-import time
-from collections import deque
 from datetime import datetime, timedelta, timezone
-from threading import Lock
 from fastapi import HTTPException
 from sqlalchemy import func, select
 from app.core.config import settings
 from app.core.security import hash_password
 from app.models.user import User
-
-_lock = Lock()
-_limits = {}
+from app.services.runtime_state import check_limits
 
 
 def token_hash(token):
@@ -19,24 +14,10 @@ def token_hash(token):
 
 
 def limit_account_action(action, ip, email=None):
-    now = time.monotonic()
-    keys = [(f"{action}:ip:{ip}", 20, False)]
+    rules = [(f"account:{action}:ip:{ip}", 20, 900, 0)]
     if email:
-        keys.append((f"{action}:email:{token_hash(email.casefold())}", 3, True))
-    with _lock:
-        for key in list(_limits):
-            if not _limits[key] or _limits[key][-1] <= now - 900:
-                del _limits[key]
-        queues = []
-        for key, maximum, cooldown in keys:
-            queue = _limits.setdefault(key, deque())
-            while queue and queue[0] <= now - 900:
-                queue.popleft()
-            if len(queue) >= maximum or (cooldown and queue and queue[-1] > now - 60):
-                raise HTTPException(429, detail="account_rate_limit", headers={"Retry-After": "60"})
-            queues.append(queue)
-        for queue in queues:
-            queue.append(now)
+        rules.append((f"account:{action}:email:{email.casefold()}", 3, 900, 60))
+    check_limits(rules, "account_rate_limit")
 
 
 def issue_token(db, user_id, purpose):

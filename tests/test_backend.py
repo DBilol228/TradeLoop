@@ -98,12 +98,12 @@ class BackendTests(unittest.TestCase):
             raise AssertionError("Existing application data or ID counters changed during testing")
 
     def setUp(self):
-        from app.services import auth_limits
-        with auth_limits._lock:
-            auth_limits._requests.clear()
-        from app.services import account_tokens
-        with account_tokens._lock:
-            account_tokens._limits.clear()
+        from app.services import runtime_state
+        runtime_temp = tempfile.TemporaryDirectory(prefix="tradeloop_runtime_test_")
+        self.addCleanup(runtime_temp.cleanup)
+        runtime_patch = patch.object(runtime_state, "STATE_PATH", Path(runtime_temp.name) / "runtime.sqlite3")
+        runtime_patch.start()
+        self.addCleanup(runtime_patch.stop)
         self.connection = self.test_engine.connect()
         self.transaction = self.connection.begin()
         self.db = Session(bind=self.connection, join_transaction_mode="create_savepoint", autoflush=False)
@@ -834,8 +834,6 @@ class BackendTests(unittest.TestCase):
         import httpx
         from pydantic import SecretStr
         from app.services import assistant, ai_features
-        with assistant._lock:
-            assistant._requests.clear()
         found = self.make_listing("bob", value=500, title="MacBook Air M2", product={"brand": "Apple", "model": "MacBook Air"})
         hidden = self.make_listing("bob", value=500, title="MacBook hidden", product={"brand": "Apple"})
         self.db.get(Listing, hidden).status = "paused"
@@ -851,11 +849,18 @@ class BackendTests(unittest.TestCase):
             self.assertEqual([i["id"] for i in result["items"]], [found])
             result = self.request("POST", "/ai/search", user="alice", json={"query": "laptop", "max_value": 400})
             self.assertEqual(result["total"], 0)
+            self.db.get(Listing, found).status = "paused";self.db.commit()
+            result = self.request("POST", "/ai/search", user="alice", json={"query": "laptop", "max_value": 600})
+            self.assertEqual(result["total"], 0, "Cached terms must not cache visibility")
+            self.db.get(Listing, found).status = "available";self.db.commit()
+        # Accounting uses a nested transaction on the shared test Connection.
+        # End the fixture's read transaction before testing rejected requests.
+        self.db.commit()
         self.request("GET", "/admin/ai-usage", 401)
         self.request("GET", "/admin/ai-usage", 403, "alice")
         stats = self.request("GET", "/admin/ai-usage", user="admin")
-        self.assertEqual(stats["totals"]["requests"], 2)
-        self.assertAlmostEqual(float(stats["totals"]["estimated_cost_usd"]), .00028)
+        self.assertEqual(stats["totals"]["requests"], 1)
+        self.assertAlmostEqual(float(stats["totals"]["estimated_cost_usd"]), .00014)
         self.assertIsNone(stats["actual_billed_usd"])
         with patch.object(settings, "GROQ_API_KEY", None):
             result = self.request("POST", "/ai/search", user="alice", json={"query": "MacBook"})
@@ -866,8 +871,6 @@ class BackendTests(unittest.TestCase):
         import httpx, json
         from pydantic import SecretStr
         from app.services import assistant, ai_features
-        with assistant._lock:
-            assistant._requests.clear()
         count = self.db.scalar(select(func.count(Listing.id)))
         image = BytesIO(); Image.new("RGB", (40, 30), "blue").save(image, format="PNG")
         draft = {"title": "Test laptop", "description": "Visible blue laptop.", "category_id": 9999999,
@@ -882,6 +885,7 @@ class BackendTests(unittest.TestCase):
         self.assertIsNone(result["category_id"])
         self.assertIsNone(result["subcategory_id"])
         self.assertEqual(self.db.scalar(select(func.count(Listing.id))), count)
+        self.db.commit()
         self.request("POST", "/ai/listing-draft", 422, "alice", files=[("files", ("bad.jpg", b"not an image", "image/jpeg"))])
         stats = self.request("GET", "/admin/ai-usage", user="admin")
         self.assertEqual(stats["totals"]["requests"], 1)

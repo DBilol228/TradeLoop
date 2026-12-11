@@ -1,10 +1,8 @@
 """Groq chat with a fixed set of read-only, permission-checked tools."""
 import json
 import time
-from collections import deque
 from contextlib import contextmanager
 from decimal import Decimal
-from threading import Lock
 from typing import Literal
 
 import httpx
@@ -20,11 +18,9 @@ from app.schemas.listing import ListingSummary
 from app.services.matching import find_matches
 from app.services.listing_search import text_search
 from app.services.ai_usage import recorded_post, usage_context
+from app.services.runtime_state import check_limits, release_lease
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-_lock = Lock()
-_requests: dict[int, deque] = {}
-_active: set[int] = set()
 
 
 def configured():
@@ -33,23 +29,12 @@ def configured():
 
 @contextmanager
 def chat_slot(user_id):
-    now = time.monotonic()
-    with _lock:
-        for uid in list(_requests):
-            if uid not in _active and (not _requests[uid] or _requests[uid][-1] <= now - 60):
-                del _requests[uid]
-        recent = _requests.setdefault(user_id, deque())
-        while recent and recent[0] <= now - 60:
-            recent.popleft()
-        if user_id in _active or len(recent) >= 8:
-            raise HTTPException(429, detail="assistant_rate_limit", headers={"Retry-After": "60"})
-        recent.append(now)
-        _active.add(user_id)
+    key = f"ai:active:{user_id}"
+    token = check_limits([(f"ai:requests:{user_id}", 8, 60, 0)], "assistant_rate_limit", lease_key=key)
     try:
         yield
     finally:
-        with _lock:
-            _active.discard(user_id)
+        release_lease(key, token)
 
 
 class ToolInput(BaseModel):

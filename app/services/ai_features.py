@@ -17,6 +17,7 @@ from app.services.assistant import GROQ_URL, configured, chat_slot
 from app.services.ai_usage import recorded_post, usage_context
 from app.services.listing_access import public_listing_conditions
 from app.services.listing_search import text_search
+from app.services.runtime_state import cache_key, cached_terms, save_terms
 
 
 def json_completion(db, user, operation, schema, instructions, content, model):
@@ -46,8 +47,20 @@ def json_completion(db, user, operation, schema, instructions, content, model):
 
 
 def semantic_search(db, user, data):
+    key = cache_key(user.id, settings.GROQ_MODEL, data.query)
+    terms = cached_terms(key)
+    if terms is not None:
+        return search_results(db, data, terms, "ai")
+    terms, mode = expand_search(db, user, data, key)
+    return search_results(db, data, terms, mode)
+
+
+def expand_search(db, user, data, key):
     terms, mode = [data.query.strip()], "literal_fallback"
     with chat_slot(user.id):
+        existing = cached_terms(key)
+        if existing is not None:
+            return existing, "ai"
         try:
             expansion = json_completion(db, user, "search", SearchExpansion,
                 "Expand marketplace search into at most 8 short alternative item names, brands or models in Russian and English. "
@@ -57,10 +70,15 @@ def semantic_search(db, user, data):
             clean = [t.strip() for t in expansion.terms if 1 <= len(t.strip()) <= 80]
             if clean:
                 terms, mode = list(dict.fromkeys(terms + clean))[:9], "ai"
+                save_terms(key, terms)
         except HTTPException as error:
             if error.status_code == 429:
                 raise
             # Explicit mode prevents presenting an unavailable AI as working.
+    return terms, mode
+
+
+def search_results(db, data, terms, mode):
     query = select(Listing).join(Category).where(*public_listing_conditions(), or_(*(text_search(term) for term in terms)))
     if data.category != "all":
         query = query.where(Category.slug == data.category)

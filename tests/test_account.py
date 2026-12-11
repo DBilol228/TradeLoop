@@ -7,9 +7,15 @@ from unittest.mock import patch
 from fastapi import HTTPException
 from app.core.config import settings
 from app.services import account_email, account_tokens
+from app.services import runtime_state
 
 
 class AccountEmailTests(unittest.TestCase):
+    def setUp(self):
+        temporary=tempfile.TemporaryDirectory(prefix='tradeloop_limits_test_')
+        self.addCleanup(temporary.cleanup)
+        state_patch=patch.object(runtime_state,'STATE_PATH',Path(temporary.name)/'runtime.sqlite3')
+        state_patch.start();self.addCleanup(state_patch.stop)
     def test_local_mail_is_private_and_contains_a_fragment_link(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(settings,'EMAIL_DELIVERY','local'), patch.object(account_email,'OUTBOX_DIR',Path(temp)):
             raw='A'*43
@@ -35,14 +41,10 @@ class AccountEmailTests(unittest.TestCase):
             self.assertEqual(error.exception.status_code,503)
 
     def test_email_request_cooldown_and_limit(self):
-        with account_tokens._lock:account_tokens._limits.clear()
-        try:
-            with patch.object(account_tokens.time,'monotonic',return_value=1000):
-                account_tokens.limit_account_action('test','test-ip','person@example.com')
-                with self.assertRaises(HTTPException):account_tokens.limit_account_action('test','test-ip','PERSON@example.com')
-            for moment in (1061,1122):
-                with patch.object(account_tokens.time,'monotonic',return_value=moment):account_tokens.limit_account_action('test','test-ip','person@example.com')
-            with patch.object(account_tokens.time,'monotonic',return_value=1183):
-                with self.assertRaises(HTTPException):account_tokens.limit_account_action('test','test-ip','person@example.com')
-        finally:
-            with account_tokens._lock:account_tokens._limits.clear()
+        with patch.object(runtime_state.time,'time',return_value=1000):
+            account_tokens.limit_account_action('test','test-ip','person@example.com')
+            with self.assertRaises(HTTPException):account_tokens.limit_account_action('test','test-ip','PERSON@example.com')
+        for moment in (1061,1122):
+            with patch.object(runtime_state.time,'time',return_value=moment):account_tokens.limit_account_action('test','test-ip','person@example.com')
+        with patch.object(runtime_state.time,'time',return_value=1183):
+            with self.assertRaises(HTTPException):account_tokens.limit_account_action('test','test-ip','person@example.com')

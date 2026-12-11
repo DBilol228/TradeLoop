@@ -2,6 +2,8 @@
 
 Latest reliability fixes: [visibility, atomic editor saves and authentication limits](docs/technical/FIXES_2026-12-03.md). New features: [AI search, MultiSwap, photo drafts and AI expense tracking](docs/technical/AI_MULTISWAP_RU.md).
 
+Reliability update (2026-12-10): [isolated AI accounting, search caching, MultiSwap pagination and shared request limits](docs/technical/RELIABILITY_2026-12-10_RU.md).
+
 TradeLoop is a learning project for exchanging goods, vehicles, and properties. Users publish listings, describe what they want in return, and send exchange offers.
 
 ## Features

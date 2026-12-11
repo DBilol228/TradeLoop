@@ -1,12 +1,20 @@
 """Provider errors and request limits; all Groq calls are mocked."""
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 import httpx
 from fastapi import HTTPException
 from app.services import assistant
+from app.services import runtime_state
 
 
 class AssistantProviderTests(unittest.TestCase):
+    def setUp(self):
+        temporary=tempfile.TemporaryDirectory(prefix='tradeloop_ai_limits_test_')
+        self.addCleanup(temporary.cleanup)
+        state_patch=patch.object(runtime_state,'STATE_PATH',Path(temporary.name)/'runtime.sqlite3')
+        state_patch.start();self.addCleanup(state_patch.stop)
     def test_provider_errors_are_sanitized(self):
         for status, expected in [(401,503),(403,503),(429,429),(500,502),(400,502)]:
             with self.subTest(status=status):
@@ -45,7 +53,7 @@ class AssistantProviderTests(unittest.TestCase):
 
     def test_chat_limit_and_slot_release(self):
         uid=987654321
-        with patch.object(assistant.time,"monotonic",return_value=1000):
+        with patch.object(runtime_state.time,"time",return_value=1000):
             with assistant.chat_slot(uid):
                 with self.assertRaises(HTTPException) as error:
                     with assistant.chat_slot(uid):pass
@@ -54,7 +62,5 @@ class AssistantProviderTests(unittest.TestCase):
                 with assistant.chat_slot(uid):pass
             with self.assertRaises(HTTPException):
                 with assistant.chat_slot(uid):pass
-        with patch.object(assistant.time,"monotonic",return_value=1061):
+        with patch.object(runtime_state.time,"time",return_value=1061):
             with assistant.chat_slot(uid):pass
-        with assistant._lock:
-            assistant._requests.pop(uid,None)

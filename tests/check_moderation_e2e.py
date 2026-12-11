@@ -34,6 +34,7 @@ from app.schemas.ai import SearchExpansion, ListingDraft
 from app.services import ai_features
 from test_backend import public_snapshot
 from app.services import uploads
+from app.services import runtime_state
 from app.routers import listings
 
 snapshot=public_snapshot()
@@ -42,6 +43,7 @@ isolated=None;server=None;thread=None;sock=None;created=False
 previous=app.dependency_overrides.copy()
 resources=ExitStack()
 media=Path(resources.enter_context(tempfile.TemporaryDirectory(prefix='tradeloop_e2e_media_')))
+resources.enter_context(patch.object(runtime_state,'STATE_PATH',media/'runtime.sqlite3'))
 for module in (uploads,listings):resources.enter_context(patch.object(module,'MEDIA_DIR',media))
 static=next(route.app for route in app.routes if getattr(route,'path','')=='/media')
 resources.enter_context(patch.object(static,'directory',str(media)))
@@ -66,6 +68,10 @@ try:
         macbook=listing('alice','MacBook Air integration','available');macbook.estimated_value=1000
         phones=[listing('bob',f'iPhone integration {i}','available') for i in (1,2)]
         for phone in phones:phone.estimated_value=350
+        # Put the wanted items beyond page one on both sides.
+        for i in range(100):
+            listing('alice',f'Extra own item {i}','available')
+            listing('bob',f'Extra other item {i}','available')
         trade=Trade(sender_id=people['alice'].id,receiver_id=people['bob'].id,offered_listing_id=offered.id,requested_listing_id=requested.id,status='accepted')
         db.add(trade);db.commit()
         listing_id,trade_id=reported.id,trade.id
@@ -126,6 +132,15 @@ try:
         alice.locator('[name=title]').fill('Owner edited the suggested name')
         assert alice.locator('[name=title]').input_value()=='Owner edited the suggested name'
         visit(alice,f'offer/{phone_ids[0]}')
+        alice.locator('#offer-form [name=comment]').fill('Keep this draft while loading older items.')
+        more=alice.locator('[data-bundle-more][data-side=offered_listing_id]')
+        more.click()
+        alice.locator(f'[name=offered_listing_id][value="{macbook_id}"]').wait_for()
+        alice.locator('[data-bundle-more][data-side=requested_listing_id]').click()
+        alice.locator(f'[name=requested_listing_id][value="{phone_ids[1]}"]').wait_for()
+        assert alice.locator(f'[name=requested_listing_id][value="{phone_ids[0]}"]').is_checked()
+        assert alice.locator(f'[name=requested_listing_id][value="{phone_ids[0]}"]').count()==1
+        assert alice.locator('#offer-form [name=comment]').input_value()=='Keep this draft while loading older items.'
         alice.locator(f'[name=offered_listing_id][value="{macbook_id}"]').check()
         alice.locator(f'[name=requested_listing_id][value="{phone_ids[1]}"]').check()
         assert '2/10' in alice.locator('[data-bundle-total=requested_listing_id]').inner_text()
